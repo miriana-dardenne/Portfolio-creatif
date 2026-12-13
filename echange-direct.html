@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Échange direct</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23c8553d'/><text x='50' y='68' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='52' fill='%23f6f1e7'>a</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="echange-direct">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="4" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </svg>
+  <header id="site-header"></header>
+  <main class="page">
+    <section class="page-hero tone-sage">
+      <div class="wash w1"></div><div class="wash w2"></div>
+      <div class="page-hero-inner">
+        <nav class="crumbs"><a href="index.html">Accueil</a> <span>/</span> Échange direct</nav>
+        <p class="kicker">N° 02</p>
+        <h1>Échange direct</h1>
+        <p class="lede">Des cartes échangées directement, d’une personne à une autre.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="two-col">
+        <div class="prose">
+          <p class="dropcap">En dehors de Postcrossing, il y a les échanges directs&nbsp;: une rencontre sur un groupe,
+          une amie à l’autre bout du pays, une correspondance qui dure. Ici, chaque carte a un visage —
+          cliquez dessus pour découvrir la personne derrière.</p>
+        </div>
+        <dl class="stat-list">
+          <div><dt>Reçues</dt><dd data-stat="exRecues">0</dd></div>
+          <div><dt>Envoyées</dt><dd data-stat="exEnvoyees">0</dd></div>
+          <div><dt>Correspondant·es</dt><dd data-stat="exPersonnes">0</dd></div>
+        </dl>
+      </div>
+      <div class="feature-grid two">
+        <a class="feature tone-ochre" href="echange-recues.html">
+          <div class="paint"></div>
+          <span class="n">I.</span><b>Cartes reçues</b><em><span data-stat="exRecues">0</span> cartes et leurs auteur·ices</em><i>Découvrir →</i>
+        </a>
+        <a class="feature tone-plum" href="echange-envoyees.html">
+          <div class="paint"></div>
+          <span class="n">II.</span><b>Cartes envoyées</b><em><span data-stat="exEnvoyees">0</span> cartes et leurs destinataires</em><i>Découvrir →</i>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Fermer">Fermer ✕</button>
+    <div class="lb-content">
+      <div class="lb-visual">
+        <div class="lb-flip" id="lb-flip">
+          <div class="lb-face lb-front" id="lb-front"></div>
+          <div class="lb-face lb-back" id="lb-back"></div>
+        </div>
+        <button class="lb-turn" id="lb-turn" hidden>Retourner la carte ↻</button>
+        <div class="lb-caption" id="lb-caption"></div>
+      </div>
+      <aside class="lb-info" id="lb-info" hidden></aside>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

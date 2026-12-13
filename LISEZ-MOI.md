@@ -9,11 +9,13 @@ Postcrossing · timbres · scrapbooking · aquarelles
 **Les pages du site** (chacune a son adresse, comme un vrai site) :
 
 ```
-index.html                  ← Accueil (avec les « portes » vers chaque rubrique)
-postcrossing.html           ← Postcrossing (présentation + compteurs)
-postcrossing-recues.html    ←   └ Cartes reçues (avec recherche et tri)
+index.html                  ← Accueil
+postcrossing.html           ← Postcrossing (présentation + carte du monde)
+postcrossing-recues.html    ←   └ Cartes reçues
 postcrossing-envoyees.html  ←   └ Cartes envoyées
-timbres.html                ← Timbres + carte du monde
+echange-direct.html         ← Échange direct (présentation)
+echange-recues.html         ←   └ Cartes reçues (avec la fiche de chaque personne)
+echange-envoyees.html       ←   └ Cartes envoyées
 aquarelles.html             ← Aquarelles
 scrapbooking.html           ← Scrapbooking
 contact.html                ← Contact
@@ -48,28 +50,36 @@ c'est tout en haut de `js/main.js`, dans `MENU`.
 
 ---
 
-## 📸 Ajouter une carte postale
+## 📸 Ajouter une carte Postcrossing
 
-1. Mets la photo dans `images/postcrossing/recues/` (par exemple `JP-1234567.jpg`).
-   Si tu as aussi le dos de la carte, ajoute `JP-1234567-verso.jpg`.
-2. Ouvre `js/data.js` et ajoute une ligne dans `CARTES` :
-
-```js
-{ type: "recue", id: "JP-1234567", pays: "JP", date: "2026-11-02",
-  recto: "images/postcrossing/recues/JP-1234567.jpg",
-  verso: "images/postcrossing/recues/JP-1234567-verso.jpg",
-  message: "Une carte de Kyoto 🍁" },
-```
-
-- Pour une carte envoyée : `type: "envoyee"`, et le `pays` est celui du destinataire.
-- Les pays se colorent **tout seuls** sur la carte du monde :
-  🩷 rose = reçu · 💙 bleu = envoyé · 💜 violet = les deux.
-
-## 🏷 Ajouter un timbre
+1. Mets la photo dans `images/postcrossing/recues/` (par exemple `DE-17386440.jpg`), et le dos si tu veux (`DE-17386440-verso.jpg`).
+2. Dans `js/data.js`, partie `CARTES`, ajoute une ligne (ou complète une ligne existante) :
 
 ```js
-{ pays: "JP", annee: 2024, theme: "Fleurs de cerisier", image: "images/timbres/japon-sakura.jpg" },
+{ type: "recue", id: "DE-17386440", membre: "Griseknoen", pays: "DE",
+  envoyeLe: "2026-12-07", recuLe: "2026-12-11",
+  recto: "images/postcrossing/recues/DE-17386440.jpg",
+  verso: "images/postcrossing/recues/DE-17386440-verso.jpg",
+  message: "Ce qu'elle m'a écrit…", aPropos: "Elle habite près de Hambourg et adore les chats." },
 ```
+
+- Pour une carte envoyée : `type: "envoyee"`, et `membre` / `pays` sont ceux du destinataire.
+- Le nombre de jours de voyage se calcule tout seul, et le lien vers le profil Postcrossing de la personne aussi.
+- Les pays se colorent tout seuls sur la carte du monde : terracotta = reçu, bleu = envoyé, prune = les deux.
+
+## 💌 Ajouter un échange direct
+
+Dans `js/data.js`, partie `ECHANGES` (remplace les 2 exemples) :
+
+```js
+{ type: "recue", personne: "Giulia", pays: "IT", ville: "Florence", date: "2026-11-15",
+  recto: "images/echanges/giulia.jpg", verso: "",
+  description: "La carte en quelques mots",
+  aPropos: "Qui est cette personne, comment vous vous êtes rencontrées…",
+  lien: "https://instagram.com/son_compte" },
+```
+
+Quand on clique sur la carte, une fiche s'ouvre avec toutes ces infos sur la personne.
 
 ## 🎨 Ajouter une aquarelle
 

@@ -1,50 +1,83 @@
 /* =====================================================================
-   ✿  TES DONNÉES  ✿
-   C'est LE SEUL fichier que tu as besoin de modifier pour mettre ton
-   site à jour. Ajoute, enlève ou change les lignes entre { }.
+   TES DONNÉES
+   C'est LE SEUL fichier à modifier pour mettre ton site à jour.
 
    • Les photos vont dans le dossier  images/  (voir LISEZ-MOI.md)
-   • Si "image" est vide "", une jolie carte colorée s'affiche à la place
-   • "pays" = code à 2 lettres du pays (FR, DE, JP, US, BR, FI, RU, CN...)
-     → liste complète : https://fr.wikipedia.org/wiki/ISO_3166-1_alpha-2
+   • Si "recto" ou "image" est vide "", une tache d'aquarelle s'affiche à la place
+   • "pays" = code à 2 lettres (FR, DE, JP, US, NL, CH, TW, CA, RU, UA, FI, HK...)
+     → liste : https://fr.wikipedia.org/wiki/ISO_3166-1_alpha-2
+   • Dates au format "AAAA-MM-JJ"  (ex : "2026-12-11")
    • N'oublie pas la virgule entre chaque { ... }
    ===================================================================== */
 
 const CONFIG = {
-  prenom: "Mon Atelier",                       // ← ton prénom ou pseudo
-  titre: "Portfolio de la créativité",
-  sousTitre: "cartes postales · timbres · aquarelles · papier",
-  postcrossingPseudo: "ton-pseudo",             // ← ton pseudo Postcrossing
-  email: "ton.email@exemple.com",               // ← ou "" pour cacher
+  prenom: "Miriana",
+  titre: "Carnet de créativité",
+  sousTitre: "postcrossing · échanges · aquarelles · papier",
+  postcrossingPseudo: "",                       // ← ton pseudo Postcrossing exact (pour le lien)
+  email: "",                                    // ← ou laisse "" pour cacher
   instagram: "",                                // ← ex: "mon_insta" ou "" pour cacher
   adresseTexte: "Écris-moi une carte — j'adore trouver des surprises dans ma boîte aux lettres."
 };
 
-/* ----------------------  POSTCROSSING  ---------------------- */
-/* type: "recue" ou "envoyee"
-   recto = photo du devant, verso = photo du dos (facultatif)           */
+/* =====================================================================
+   POSTCROSSING
+   type : "recue" ou "envoyee"
+   membre : le pseudo Postcrossing de la personne (le lien vers son profil se fait tout seul)
+   recto / verso : photos de la carte (facultatif)
+   message : ce qu'elle t'a écrit / ce que tu as écrit (facultatif)
+   aPropos : quelques mots sur la personne (facultatif)
+   ===================================================================== */
 const CARTES = [
-  { type: "recue",   id: "JP-1234567", pays: "JP", date: "2026-11-02", recto: "", verso: "", message: "Une carte de Kyoto avec des érables rouges" },
-  { type: "recue",   id: "DE-9876543", pays: "DE", date: "2026-10-18", recto: "", verso: "", message: "Un château de Bavière sous la neige" },
-  { type: "recue",   id: "FI-555123",  pays: "FI", date: "2026-09-30", recto: "", verso: "", message: "Moomins et aurores boréales" },
-  { type: "recue",   id: "US-8812345", pays: "US", date: "2026-09-12", recto: "", verso: "", message: "Un phare du Maine" },
-  { type: "recue",   id: "BR-221100",  pays: "BR", date: "2026-08-21", recto: "", verso: "", message: "Des perroquets multicolores" },
-  { type: "envoyee", id: "FR-3456789", pays: "RU", date: "2026-11-20", recto: "", verso: "", message: "Ma carte de Bretagne avec les phares" },
-  { type: "envoyee", id: "FR-3456790", pays: "CA", date: "2026-11-05", recto: "", verso: "", message: "Une aquarelle faite par moi !" },
-  { type: "envoyee", id: "FR-3456791", pays: "AU", date: "2026-10-27", recto: "", verso: "", message: "La tour Eiffel version vintage" },
-  { type: "envoyee", id: "FR-3456792", pays: "JP", date: "2026-10-01", recto: "", verso: "", message: "Des macarons de toutes les couleurs" }
+  /* ---------- reçues ---------- */
+  { type: "recue", id: "DE-17386440", membre: "Griseknoen",           pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "DE-17386320", membre: "4Angelika",            pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "CH-919226",   membre: "Nathalie28",           pays: "CH", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "NL-6403546",  membre: "daydreams",            pays: "NL", envoyeLe: "2026-11-23", recuLe: "2026-11-29", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "NL-6403547",  membre: "Lars_Lawadupe",        pays: "NL", envoyeLe: "2026-11-23", recuLe: "2026-11-29", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "US-12944169", membre: "Trata",                pays: "US", envoyeLe: "2026-10-27", recuLe: "2026-11-26", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "CA-1736921",  membre: "Princessa_iz_multika", pays: "CA", envoyeLe: "2026-10-27", recuLe: "2026-11-17", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "TW-4091920",  membre: "yaoling",              pays: "TW", envoyeLe: "2026-10-27", recuLe: "2026-11-11", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "DE-17237654", membre: "hepman",               pays: "DE", envoyeLe: "2026-10-27", recuLe: "2026-11-02", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "CH-901945",   membre: "Kreativhaexli",        pays: "CH", envoyeLe: "2026-10-01", recuLe: "2026-10-10", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "DE-17112356", membre: "Husi",                 pays: "DE", envoyeLe: "2026-09-25", recuLe: "2026-10-02", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "US-12780351", membre: "AuroraNCSharkTooth",   pays: "US", envoyeLe: "2026-09-01", recuLe: "2026-09-11", recto: "", verso: "", message: "", aPropos: "" },
+
+  /* ---------- envoyées ---------- */
+  { type: "envoyee", id: "FR-1975639", membre: "Romanta",       pays: "RU", envoyeLe: "2026-12-02", recuLe: "2026-12-09", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "envoyee", id: "FR-1977212", membre: "FoxStefani",    pays: "UA", envoyeLe: "2026-12-05", recuLe: "2026-12-07", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "envoyee", id: "FR-1971480", membre: "DixieLou",      pays: "US", envoyeLe: "2026-11-22", recuLe: "2026-12-05", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "envoyee", id: "FR-1972033", membre: "kastanienbaum", pays: "DE", envoyeLe: "2026-11-23", recuLe: "2026-11-30", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "envoyee", id: "FR-1961592", membre: "Mew",           pays: "TW", envoyeLe: "2026-11-03", recuLe: "2026-11-23", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "envoyee", id: "FR-1961593", membre: "Mina3_623",     pays: "JP", envoyeLe: "2026-11-03", recuLe: "2026-11-21", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "envoyee", id: "FR-1961590", membre: "kastehelmi",    pays: "FI", envoyeLe: "2026-11-03", recuLe: "2026-11-18", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "envoyee", id: "FR-1947786", membre: "Worbsi",        pays: "DE", envoyeLe: "2026-10-02", recuLe: "2026-10-27", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "envoyee", id: "FR-1947793", membre: "andtanger",     pays: "HK", envoyeLe: "2026-10-02", recuLe: "2026-10-26", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "envoyee", id: "FR-1938810", membre: "jlynch9923",    pays: "US", envoyeLe: "2026-09-12", recuLe: "2026-09-25", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "envoyee", id: "FR-1927220", membre: "Mignontini",    pays: "DE", envoyeLe: "2026-08-13", recuLe: "2026-08-31", recto: "", verso: "", message: "", aPropos: "" }
 ];
 
-/* ----------------------  TIMBRES  ---------------------- */
-const TIMBRES = [
-  { pays: "JP", annee: 2024, theme: "Fleurs de cerisier",  image: "" },
-  { pays: "FI", annee: 2023, theme: "Oiseaux du Nord",      image: "" },
-  { pays: "DE", annee: 2025, theme: "Châteaux",             image: "" },
-  { pays: "US", annee: 2022, theme: "Parcs nationaux",      image: "" },
-  { pays: "BR", annee: 2024, theme: "Faune tropicale",      image: "" },
-  { pays: "NL", annee: 2023, theme: "Tulipes",              image: "" },
-  { pays: "CN", annee: 2025, theme: "Année du serpent",     image: "" },
-  { pays: "TW", annee: 2024, theme: "Thé et montagnes",     image: "" }
+/* =====================================================================
+   ÉCHANGES DIRECTS  (cartes échangées en dehors de Postcrossing)
+   type : "recue" ou "envoyee"
+   personne : prénom ou pseudo
+   ville : facultatif
+   description : la carte en quelques mots (s'affiche sur la vignette)
+   aPropos : qui est cette personne, comment vous vous êtes rencontrées…
+   lien : son Instagram / profil (facultatif, adresse complète https://...)
+   ⚠ Ce sont des EXEMPLES : remplace-les par tes vrais échanges
+   ===================================================================== */
+const ECHANGES = [
+  { type: "recue", personne: "Prénom de la personne", pays: "IT", ville: "Florence", date: "2026-11-15",
+    recto: "", verso: "",
+    description: "Une carte aquarellée du Ponte Vecchio, avec un sachet de thé glissé dans l'enveloppe.",
+    aPropos: "Rencontrée sur un groupe d'échange de cartes. Elle collectionne les cartes de phares et adore le scrapbooking.",
+    lien: "" },
+  { type: "envoyee", personne: "Prénom de la personne", pays: "IT", ville: "Florence", date: "2026-11-02",
+    recto: "", verso: "",
+    description: "Une de mes aquarelles de lavande, avec des washi tapes et un petit mot.",
+    aPropos: "Notre premier échange direct ! On s'écrit maintenant tous les mois.",
+    lien: "" }
 ];
 
 /* ----------------------  AQUARELLES  ---------------------- */

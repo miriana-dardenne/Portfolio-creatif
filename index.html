@@ -29,7 +29,7 @@
         <dl class="hero-stats">
           <div><dt>Cartes</dt><dd data-stat="cartes">0</dd></div>
           <div><dt>Pays</dt><dd data-stat="pays">0</dd></div>
-          <div><dt>Timbres</dt><dd data-stat="timbres">0</dd></div>
+          <div><dt>Échanges</dt><dd data-stat="echanges">0</dd></div>
           <div><dt>Aquarelles</dt><dd data-stat="aqua">0</dd></div>
         </dl>
       </div>
@@ -42,7 +42,7 @@
           <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
           <circle cx="100" cy="100" r="88" />
           <circle cx="100" cy="100" r="56" />
-          <text><textPath href="#circ">POSTCROSSING · AQUARELLE · TIMBRES · PAPIER ·</textPath></text>
+          <text><textPath href="#circ">POSTCROSSING · AQUARELLE · ÉCHANGES · PAPIER ·</textPath></text>
           <text x="100" y="108" text-anchor="middle" class="pm-center">✶</text>
         </svg>
       </div>
@@ -55,7 +55,7 @@
       </div>
       <nav class="index-list">
         <a href="postcrossing.html" class="tone-rose"><span class="n">01</span><b>Postcrossing</b><em>cartes reçues &amp; envoyées</em><i>→</i></a>
-        <a href="timbres.html" class="tone-sage"><span class="n">02</span><b>Timbres</b><em>la collection &amp; la carte du monde</em><i>→</i></a>
+        <a href="echange-direct.html" class="tone-sage"><span class="n">02</span><b>Échange direct</b><em>cartes échangées de personne à personne</em><i>→</i></a>
         <a href="aquarelles.html" class="tone-blue"><span class="n">03</span><b>Aquarelles</b><em>pigments &amp; papier coton</em><i>→</i></a>
         <a href="scrapbooking.html" class="tone-ochre"><span class="n">04</span><b>Scrapbooking</b><em>papiers, rubans &amp; souvenirs</em><i>→</i></a>
         <a href="contact.html" class="tone-plum"><span class="n">05</span><b>Contact</b><em>s'écrire</em><i>→</i></a>
@@ -68,7 +68,7 @@
         <h2>Dernières arrivées</h2>
         <a class="link-arrow" href="postcrossing-recues.html">Toutes les cartes reçues →</a>
       </div>
-      <div class="cards-grid" id="cards-grid" data-type="recue" data-limit="3"></div>
+      <div class="cards-grid" id="cards-grid" data-source="postcrossing" data-type="recue" data-limit="3"></div>
     </section>
   </main>
   <footer id="site-footer"></footer>
@@ -76,12 +76,15 @@
   <div class="lightbox" id="lightbox" hidden>
     <button class="lb-close" aria-label="Fermer">Fermer ✕</button>
     <div class="lb-content">
-      <div class="lb-flip" id="lb-flip">
-        <div class="lb-face lb-front" id="lb-front"></div>
-        <div class="lb-face lb-back" id="lb-back"></div>
+      <div class="lb-visual">
+        <div class="lb-flip" id="lb-flip">
+          <div class="lb-face lb-front" id="lb-front"></div>
+          <div class="lb-face lb-back" id="lb-back"></div>
+        </div>
+        <button class="lb-turn" id="lb-turn" hidden>Retourner la carte ↻</button>
+        <div class="lb-caption" id="lb-caption"></div>
       </div>
-      <button class="lb-turn" id="lb-turn" hidden>Retourner la carte ↻</button>
-      <div class="lb-caption" id="lb-caption"></div>
+      <aside class="lb-info" id="lb-info" hidden></aside>
     </div>
   </div>
 

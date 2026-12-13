@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lib/jsvectormap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="postcrossing">
@@ -52,10 +53,33 @@
           <div class="paint"></div>
           <span class="n">II.</span><b>Cartes envoyées</b><em><span data-stat="envoyees">0</span> cartes parties en voyage</em><i>Voir les envois →</i>
         </a>
-        <a class="feature tone-sage" href="timbres.html">
+        <a class="feature tone-sage" href="#carte">
           <div class="paint"></div>
           <span class="n">III.</span><b>La carte du monde</b><em>chaque pays, colorié à l’arrivée</em><i>Explorer →</i>
         </a>
+      </div>
+    </section>
+
+    <section class="section" id="carte">
+      <div class="section-head split">
+        <p class="kicker">Atlas</p>
+        <h2>La carte du monde</h2>
+      </div>
+      <div class="map-wrap">
+        <div class="map-toolbar">
+          <div class="seg" id="map-filter">
+            <button class="active" data-src="tout">Tout</button>
+            <button data-src="postcrossing">Postcrossing</button>
+            <button data-src="echange">Échange direct</button>
+          </div>
+          <div class="legend">
+            <span><i class="lg-recu"></i>Reçu</span>
+            <span><i class="lg-envoye"></i>Envoyé</span>
+            <span><i class="lg-deux"></i>Les deux</span>
+          </div>
+        </div>
+        <div id="world-map"></div>
+        <p class="map-caption" id="map-caption">Survolez un pays pour voir les cartes échangées</p>
       </div>
     </section>
   </main>
@@ -64,15 +88,20 @@
   <div class="lightbox" id="lightbox" hidden>
     <button class="lb-close" aria-label="Fermer">Fermer ✕</button>
     <div class="lb-content">
-      <div class="lb-flip" id="lb-flip">
-        <div class="lb-face lb-front" id="lb-front"></div>
-        <div class="lb-face lb-back" id="lb-back"></div>
+      <div class="lb-visual">
+        <div class="lb-flip" id="lb-flip">
+          <div class="lb-face lb-front" id="lb-front"></div>
+          <div class="lb-face lb-back" id="lb-back"></div>
+        </div>
+        <button class="lb-turn" id="lb-turn" hidden>Retourner la carte ↻</button>
+        <div class="lb-caption" id="lb-caption"></div>
       </div>
-      <button class="lb-turn" id="lb-turn" hidden>Retourner la carte ↻</button>
-      <div class="lb-caption" id="lb-caption"></div>
+      <aside class="lb-info" id="lb-info" hidden></aside>
     </div>
   </div>
 
+  <script src="lib/jsvectormap.min.js"></script>
+  <script src="lib/world.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>

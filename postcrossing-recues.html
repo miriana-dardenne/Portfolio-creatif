@@ -26,17 +26,18 @@
         <nav class="crumbs"><a href="index.html">Accueil</a> <span>/</span> <a href="postcrossing.html">Postcrossing</a> <span>/</span> Cartes reçues</nav>
         <p class="kicker">N° 01.I</p>
         <h1>Cartes reçues</h1>
-        <p class="lede">Tout ce qui est arrivé dans ma boîte aux lettres.</p>
+        <p class="lede">Tout ce qui est arrivé dans ma boîte aux lettres via Postcrossing.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="toolbar">
-        <input type="search" id="search" placeholder="Rechercher un pays, un numéro…">
+        <input type="search" id="search" placeholder="Rechercher un pays, un nom, un numéro…">
         <select id="sort"><option value="recent">Plus récentes</option><option value="ancien">Plus anciennes</option><option value="pays">Par pays</option></select>
         <span class="count" id="count"></span>
       </div>
-      <div class="cards-grid" id="cards-grid" data-type="recue"></div>
+      <p class="hint">Cliquez sur une carte pour la voir en grand et découvrir la personne.</p>
+      <div class="cards-grid" id="cards-grid" data-source="postcrossing" data-type="recue"></div>
       <div class="page-switch">
         <a class="link-arrow back" href="postcrossing.html">← Postcrossing</a>
         <a class="link-arrow" href="postcrossing-envoyees.html">Cartes envoyées →</a>
@@ -48,12 +49,15 @@
   <div class="lightbox" id="lightbox" hidden>
     <button class="lb-close" aria-label="Fermer">Fermer ✕</button>
     <div class="lb-content">
-      <div class="lb-flip" id="lb-flip">
-        <div class="lb-face lb-front" id="lb-front"></div>
-        <div class="lb-face lb-back" id="lb-back"></div>
+      <div class="lb-visual">
+        <div class="lb-flip" id="lb-flip">
+          <div class="lb-face lb-front" id="lb-front"></div>
+          <div class="lb-face lb-back" id="lb-back"></div>
+        </div>
+        <button class="lb-turn" id="lb-turn" hidden>Retourner la carte ↻</button>
+        <div class="lb-caption" id="lb-caption"></div>
       </div>
-      <button class="lb-turn" id="lb-turn" hidden>Retourner la carte ↻</button>
-      <div class="lb-caption" id="lb-caption"></div>
+      <aside class="lb-info" id="lb-info" hidden></aside>
     </div>
   </div>
 
