@@ -89,7 +89,7 @@ Tout en haut de `js/data.js`, dans `CONFIG` : prénom, pseudo Postcrossing, emai
 
 ## 🌈 Changer les couleurs
 
-Tout en haut de `css/style.css`, change les codes couleur (`--pink`, `--mint`…).
+Tout en haut de `css/style.css`, change les codes couleur (`--rose`, `--sage`, `--blue`, `--ochre`, `--plum`…).
 
 ---
 

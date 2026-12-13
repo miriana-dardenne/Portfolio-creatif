@@ -3,34 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Timbres ✿</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉️</text></svg>">
+  <title>Timbres</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23c8553d'/><text x='50' y='68' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='52' fill='%23f6f1e7'>a</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="lib/jsvectormap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="timbres">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="watercolor">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"/>
-      <feDisplacementMap in="SourceGraphic" scale="28" xChannelSelector="R" yChannelSelector="G"/>
-      <feGaussianBlur stdDeviation="1.2"/>
+    <filter id="wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="4" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="2"/>
     </filter>
   </svg>
   <header id="site-header"></header>
   <main class="page">
-    <section class="page-hero bg-mint">
-      <div class="blob b1"></div><div class="blob b3"></div>
-      <nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> Timbres</nav>
-      <span class="tape tape-mint"></span>
-      <h1>Ma collection de timbres</h1>
-      <p class="hand">chaque pays se colore quand quelque chose arrive de là-bas</p>
+    <section class="page-hero tone-sage">
+      <div class="wash w1"></div><div class="wash w2"></div>
+      <div class="page-hero-inner">
+        <nav class="crumbs"><a href="index.html">Accueil</a> <span>/</span> Timbres</nav>
+        <p class="kicker">N° 02</p>
+        <h1>La collection</h1>
+        <p class="lede">Un atlas personnel&nbsp;: chaque pays se colore quand quelque chose arrive de là-bas.</p>
+      </div>
     </section>
-    <div class="wave" style="--to:var(--t-mint);background:var(--t-mint-dark)"></div>
 
-    <section class="section bg-mint">
+    <section class="section">
       <div class="map-wrap">
         <div class="map-toolbar">
           <div class="seg" id="map-filter">
@@ -39,17 +40,17 @@
             <button data-src="cartes">Cartes</button>
           </div>
           <div class="legend">
-            <span><i style="background:var(--pink)"></i>reçu</span>
-            <span><i style="background:var(--sky)"></i>envoyé</span>
-            <span><i style="background:var(--lilac)"></i>les deux</span>
+            <span><i class="lg-recu"></i>Reçu</span>
+            <span><i class="lg-envoye"></i>Envoyé</span>
+            <span><i class="lg-deux"></i>Les deux</span>
           </div>
         </div>
         <div id="world-map"></div>
-        <p class="map-caption hand" id="map-caption">survole un pays · clique dessus pour voir ses timbres</p>
+        <p class="map-caption" id="map-caption">Survolez un pays · cliquez pour voir ses timbres</p>
       </div>
       <div class="stamps-filter-info" id="stamps-filter-info" hidden>
         <span id="stamps-filter-label"></span>
-        <button id="stamps-filter-clear">✕ voir tous les timbres</button>
+        <button id="stamps-filter-clear">Voir tous les timbres ✕</button>
       </div>
       <div class="stamps-grid" id="stamps-grid"></div>
     </section>
@@ -57,13 +58,13 @@
   <footer id="site-footer"></footer>
 
   <div class="lightbox" id="lightbox" hidden>
-    <button class="lb-close" aria-label="Fermer">✕</button>
+    <button class="lb-close" aria-label="Fermer">Fermer ✕</button>
     <div class="lb-content">
       <div class="lb-flip" id="lb-flip">
         <div class="lb-face lb-front" id="lb-front"></div>
         <div class="lb-face lb-back" id="lb-back"></div>
       </div>
-      <button class="lb-turn" id="lb-turn" hidden>↻ retourner la carte</button>
+      <button class="lb-turn" id="lb-turn" hidden>Retourner la carte ↻</button>
       <div class="lb-caption" id="lb-caption"></div>
     </div>
   </div>

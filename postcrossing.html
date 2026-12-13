@@ -3,51 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Postcrossing ✿</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉️</text></svg>">
+  <title>Postcrossing</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23c8553d'/><text x='50' y='68' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='52' fill='%23f6f1e7'>a</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="postcrossing">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="watercolor">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"/>
-      <feDisplacementMap in="SourceGraphic" scale="28" xChannelSelector="R" yChannelSelector="G"/>
-      <feGaussianBlur stdDeviation="1.2"/>
+    <filter id="wash">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="4" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="2"/>
     </filter>
   </svg>
   <header id="site-header"></header>
   <main class="page">
-    <section class="page-hero bg-orange">
-      <div class="blob b1"></div><div class="blob b3"></div>
-      <nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> Postcrossing</nav>
-      <span class="tape tape-orange"></span>
-      <h1>Postcrossing</h1>
-      <p class="hand">des cartes postales qui voyagent tout autour du monde</p>
+    <section class="page-hero tone-rose">
+      <div class="wash w1"></div><div class="wash w2"></div>
+      <div class="page-hero-inner">
+        <nav class="crumbs"><a href="index.html">Accueil</a> <span>/</span> Postcrossing</nav>
+        <p class="kicker">N° 01</p>
+        <h1>Postcrossing</h1>
+        <p class="lede">Des cartes postales qui voyagent d’un bout à l’autre du monde.</p>
+      </div>
     </section>
-    <div class="wave" style="--to:var(--t-orange);background:var(--t-orange-dark)"></div>
 
-    <section class="section bg-orange">
-      <div class="intro-note">
-        <p><b>Postcrossing, c'est quoi ?</b> J'envoie une carte postale à un·e inconnu·e quelque part dans le monde,
-        et en retour quelqu'un d'autre m'en envoie une. Chaque carte a son petit numéro, et c'est la surprise à chaque fois ✨</p>
+    <section class="section">
+      <div class="two-col">
+        <div class="prose">
+          <p class="dropcap">Le principe est simple&nbsp;: j’envoie une carte postale à un·e inconnu·e, quelque part dans le monde,
+          et quelqu’un d’autre m’en envoie une en retour. Chaque carte porte un numéro unique et une histoire —
+          un paysage, quelques mots, un timbre choisi avec soin.</p>
+        </div>
+        <dl class="stat-list">
+          <div><dt>Reçues</dt><dd data-stat="recues">0</dd></div>
+          <div><dt>Envoyées</dt><dd data-stat="envoyees">0</dd></div>
+          <div><dt>Pays</dt><dd data-stat="paysCartes">0</dd></div>
+        </dl>
       </div>
-      <div class="post-stats">
-        <div class="pstat"><b data-stat="recues">0</b><span>reçues</span></div>
-        <div class="pstat"><b data-stat="envoyees">0</b><span>envoyées</span></div>
-        <div class="pstat"><b data-stat="paysCartes">0</b><span>pays</span></div>
-      </div>
-      <div class="mailboxes">
-        <a class="mailbox mb-pink" href="postcrossing-recues.html">
-          <span class="mb-icon">📬</span><b>Cartes reçues</b><small><span data-stat="recues">0</span> cartes venues du monde entier</small><i>ouvrir la boîte →</i>
+      <div class="feature-grid">
+        <a class="feature tone-rose" href="postcrossing-recues.html">
+          <div class="paint"></div>
+          <span class="n">I.</span><b>Cartes reçues</b><em><span data-stat="recues">0</span> cartes venues du monde entier</em><i>Ouvrir la boîte →</i>
         </a>
-        <a class="mailbox mb-sky" href="postcrossing-envoyees.html">
-          <span class="mb-icon">📮</span><b>Cartes envoyées</b><small><span data-stat="envoyees">0</span> cartes parties en voyage</small><i>voir les envois →</i>
+        <a class="feature tone-blue" href="postcrossing-envoyees.html">
+          <div class="paint"></div>
+          <span class="n">II.</span><b>Cartes envoyées</b><em><span data-stat="envoyees">0</span> cartes parties en voyage</em><i>Voir les envois →</i>
         </a>
-        <a class="mailbox mb-mint" href="timbres.html">
-          <span class="mb-icon">🗺️</span><b>La carte du monde</b><small>tous les pays coloriés</small><i>explorer →</i>
+        <a class="feature tone-sage" href="timbres.html">
+          <div class="paint"></div>
+          <span class="n">III.</span><b>La carte du monde</b><em>chaque pays, colorié à l’arrivée</em><i>Explorer →</i>
         </a>
       </div>
     </section>
@@ -55,13 +62,13 @@
   <footer id="site-footer"></footer>
 
   <div class="lightbox" id="lightbox" hidden>
-    <button class="lb-close" aria-label="Fermer">✕</button>
+    <button class="lb-close" aria-label="Fermer">Fermer ✕</button>
     <div class="lb-content">
       <div class="lb-flip" id="lb-flip">
         <div class="lb-face lb-front" id="lb-front"></div>
         <div class="lb-face lb-back" id="lb-back"></div>
       </div>
-      <button class="lb-turn" id="lb-turn" hidden>↻ retourner la carte</button>
+      <button class="lb-turn" id="lb-turn" hidden>Retourner la carte ↻</button>
       <div class="lb-caption" id="lb-caption"></div>
     </div>
   </div>
