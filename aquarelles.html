@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aquarelles ✿</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="aquarelles">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="watercolor">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="28" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+  </svg>
+  <header id="site-header"></header>
+  <main class="page">
+    <section class="page-hero bg-sky">
+      <div class="blob b1"></div><div class="blob b3"></div>
+      <nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> Aquarelles</nav>
+      <span class="tape tape-sky"></span>
+      <h1>Aquarelles</h1>
+      <p class="hand">un peu d'eau, beaucoup de couleurs</p>
+    </section>
+    <div class="wave" style="--to:var(--t-sky);background:var(--t-sky-dark)"></div>
+
+    <section class="section bg-sky">
+      <div class="aqua-grid" id="aqua-grid"></div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Fermer">✕</button>
+    <div class="lb-content">
+      <div class="lb-flip" id="lb-flip">
+        <div class="lb-face lb-front" id="lb-front"></div>
+        <div class="lb-face lb-back" id="lb-back"></div>
+      </div>
+      <button class="lb-turn" id="lb-turn" hidden>↻ retourner la carte</button>
+      <div class="lb-caption" id="lb-caption"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

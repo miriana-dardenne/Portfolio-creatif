@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil ✿</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="watercolor">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="28" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+  </svg>
+  <header id="site-header"></header>
+  <main class="page">
+    <section class="hero">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+      <div class="hero-inner">
+        <p class="hand hero-hello">coucou, bienvenue dans</p>
+        <h1 class="hero-title" data-cfg="prenom">Mon Atelier</h1>
+        <p class="hero-sub" data-cfg="titre"></p>
+        <p class="hand hero-tags" data-cfg="sousTitre"></p>
+        <div class="hero-stickers">
+          <a href="postcrossing.html" class="sticker s-pink">✉ <b data-stat="cartes">0</b> cartes</a>
+          <a href="timbres.html" class="sticker s-mint">🌍 <b data-stat="pays">0</b> pays</a>
+          <a href="timbres.html" class="sticker s-yellow">🏷 <b data-stat="timbres">0</b> timbres</a>
+          <a href="aquarelles.html" class="sticker s-sky">🎨 <b data-stat="aqua">0</b> aquarelles</a>
+        </div>
+      </div>
+      <div class="hero-deco">
+        <div class="deco-card dc1"><span>Bonjour!</span></div>
+        <div class="deco-card dc2"><span>Hello!</span></div>
+        <div class="deco-card dc3"><span>Hallo!</span></div>
+        <div class="deco-stamp ds1">✿</div>
+        <div class="deco-stamp ds2">★</div>
+      </div>
+    </section>
+    <div class="wave" style="--to:var(--t-pink)"></div>
+
+    <section class="section bg-pink">
+      <div class="section-head">
+        <span class="tape tape-orange"></span>
+        <h2>Entre dans l'atelier</h2>
+        <p class="hand">choisis une porte ↓</p>
+      </div>
+      <div class="doors">
+        <a class="door d-orange" href="postcrossing.html"><span class="door-emoji">✉️</span><b>Postcrossing</b><small>cartes reçues &amp; envoyées</small><i>entrer →</i></a>
+        <a class="door d-mint" href="timbres.html"><span class="door-emoji">🌍</span><b>Timbres</b><small>ma collection + la carte du monde</small><i>entrer →</i></a>
+        <a class="door d-sky" href="aquarelles.html"><span class="door-emoji">🎨</span><b>Aquarelles</b><small>mes dessins à l'eau</small><i>entrer →</i></a>
+        <a class="door d-pink" href="scrapbooking.html"><span class="door-emoji">✂️</span><b>Scrapbooking</b><small>papiers, rubans &amp; souvenirs</small><i>entrer →</i></a>
+        <a class="door d-lilac" href="contact.html"><span class="door-emoji">💌</span><b>Contact</b><small>on s'écrit ?</small><i>entrer →</i></a>
+      </div>
+    </section>
+    <div class="wave" style="--to:var(--t-orange);background:var(--t-pink)"></div>
+
+    <section class="section bg-orange">
+      <div class="section-head">
+        <span class="tape tape-pink"></span>
+        <h2>Dernières arrivées</h2>
+        <p class="hand">tout juste sorties de ma boîte aux lettres 📬</p>
+      </div>
+      <div class="cards-grid" id="cards-grid" data-type="recue" data-limit="3"></div>
+      <p class="center"><a class="btn" href="postcrossing-recues.html">voir toutes mes cartes reçues →</a></p>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Fermer">✕</button>
+    <div class="lb-content">
+      <div class="lb-flip" id="lb-flip">
+        <div class="lb-face lb-front" id="lb-front"></div>
+        <div class="lb-face lb-back" id="lb-back"></div>
+      </div>
+      <button class="lb-turn" id="lb-turn" hidden>↻ retourner la carte</button>
+      <div class="lb-caption" id="lb-caption"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
