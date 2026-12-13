@@ -39,7 +39,7 @@ const CARTES = [
   { type: "recue", id: "CA-1736921",  membre: "Princessa_iz_multika", pays: "CA", envoyeLe: "2026-10-27", recuLe: "2026-11-17", recto: "images/postcrossing/recues/CA-1736921.jpg", verso: "", message: "", aPropos: "" },
   { type: "recue", id: "TW-4091920",  membre: "yaoling",              pays: "TW", envoyeLe: "2026-10-27", recuLe: "2026-11-11", recto: "images/postcrossing/recues/TW-4091920.jpg", verso: "", message: "", aPropos: "" },
   { type: "recue", id: "DE-17237654", membre: "hepman",               pays: "DE", envoyeLe: "2026-10-27", recuLe: "2026-11-02", recto: "images/postcrossing/recues/DE-17237654.jpg", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "CH-901945",   membre: "Kreativhaexli",        pays: "CH", envoyeLe: "2026-10-01", recuLe: "2026-10-10", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "CH-901945",   membre: "Kreativhaexli",        pays: "CH", envoyeLe: "2026-10-01", recuLe: "2026-10-10", recto: "images/postcrossing/recues/CH-901945.jpg", verso: "", message: "", aPropos: "" },
   { type: "recue", id: "DE-17112356", membre: "Husi",                 pays: "DE", envoyeLe: "2026-09-25", recuLe: "2026-10-02", recto: "images/postcrossing/recues/DE-17112356.jpg", verso: "", message: "", aPropos: "" },
   { type: "recue", id: "US-12780351", membre: "AuroraNCSharkTooth",   pays: "US", envoyeLe: "2026-09-01", recuLe: "2026-09-11", recto: "images/postcrossing/recues/US-12780351.jpg", verso: "", message: "", aPropos: "" },
 
