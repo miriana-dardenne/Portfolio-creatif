@@ -14,7 +14,7 @@ const CONFIG = {
   prenom: "Miriana",
   titre: "Carnet de créativité",
   sousTitre: "postcrossing · échanges · aquarelles · papier",
-  postcrossingPseudo: "",                       // ← ton pseudo Postcrossing exact (pour le lien)
+  postcrossingPseudo: "miieuu298",              // ← ton pseudo Postcrossing (pour le lien)
   email: "",                                    // ← ou laisse "" pour cacher
   instagram: "",                                // ← ex: "mon_insta" ou "" pour cacher
   adresseTexte: "Écris-moi une carte — j'adore trouver des surprises dans ma boîte aux lettres."
@@ -30,18 +30,18 @@ const CONFIG = {
    ===================================================================== */
 const CARTES = [
   /* ---------- reçues ---------- */
-  { type: "recue", id: "DE-17386440", membre: "Griseknoen",           pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "DE-17386320", membre: "4Angelika",            pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "CH-919226",   membre: "Nathalie28",           pays: "CH", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "NL-6403546",  membre: "daydreams",            pays: "NL", envoyeLe: "2026-11-23", recuLe: "2026-11-29", recto: "", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "NL-6403547",  membre: "Lars_Lawadupe",        pays: "NL", envoyeLe: "2026-11-23", recuLe: "2026-11-29", recto: "", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "US-12944169", membre: "Trata",                pays: "US", envoyeLe: "2026-10-27", recuLe: "2026-11-26", recto: "", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "CA-1736921",  membre: "Princessa_iz_multika", pays: "CA", envoyeLe: "2026-10-27", recuLe: "2026-11-17", recto: "", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "TW-4091920",  membre: "yaoling",              pays: "TW", envoyeLe: "2026-10-27", recuLe: "2026-11-11", recto: "", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "DE-17237654", membre: "hepman",               pays: "DE", envoyeLe: "2026-10-27", recuLe: "2026-11-02", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "DE-17386440", membre: "Griseknoen",           pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/DE-17386440.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "DE-17386320", membre: "4Angelika",            pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/DE-17386320.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "CH-919226",   membre: "Nathalie28",           pays: "CH", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/CH-919226.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "NL-6403546",  membre: "daydreams",            pays: "NL", envoyeLe: "2026-11-23", recuLe: "2026-11-29", recto: "images/postcrossing/recues/NL-6403546.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "NL-6403547",  membre: "Lars_Lawadupe",        pays: "NL", envoyeLe: "2026-11-23", recuLe: "2026-11-29", recto: "images/postcrossing/recues/NL-6403547.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "US-12944169", membre: "Trata",                pays: "US", envoyeLe: "2026-10-27", recuLe: "2026-11-26", recto: "images/postcrossing/recues/US-12944169.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "CA-1736921",  membre: "Princessa_iz_multika", pays: "CA", envoyeLe: "2026-10-27", recuLe: "2026-11-17", recto: "images/postcrossing/recues/CA-1736921.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "TW-4091920",  membre: "yaoling",              pays: "TW", envoyeLe: "2026-10-27", recuLe: "2026-11-11", recto: "images/postcrossing/recues/TW-4091920.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "DE-17237654", membre: "hepman",               pays: "DE", envoyeLe: "2026-10-27", recuLe: "2026-11-02", recto: "images/postcrossing/recues/DE-17237654.jpg", verso: "", message: "", aPropos: "" },
   { type: "recue", id: "CH-901945",   membre: "Kreativhaexli",        pays: "CH", envoyeLe: "2026-10-01", recuLe: "2026-10-10", recto: "", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "DE-17112356", membre: "Husi",                 pays: "DE", envoyeLe: "2026-09-25", recuLe: "2026-10-02", recto: "", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "US-12780351", membre: "AuroraNCSharkTooth",   pays: "US", envoyeLe: "2026-09-01", recuLe: "2026-09-11", recto: "", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "DE-17112356", membre: "Husi",                 pays: "DE", envoyeLe: "2026-09-25", recuLe: "2026-10-02", recto: "images/postcrossing/recues/DE-17112356.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "US-12780351", membre: "AuroraNCSharkTooth",   pays: "US", envoyeLe: "2026-09-01", recuLe: "2026-09-11", recto: "images/postcrossing/recues/US-12780351.jpg", verso: "", message: "", aPropos: "" },
 
   /* ---------- envoyées ---------- */
   { type: "envoyee", id: "FR-1975639", membre: "Romanta",       pays: "RU", envoyeLe: "2026-12-02", recuLe: "2026-12-09", recto: "", verso: "", message: "", aPropos: "" },
