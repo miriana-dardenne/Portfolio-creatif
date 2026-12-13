@@ -293,6 +293,12 @@ $('.lb-close').onclick = fermerLightbox;
 $('#lightbox').onclick = e => { if (e.target.id === 'lightbox') fermerLightbox(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerLightbox(); });
 
+/* ================= FRANÇAIS / ENGLISH (profil) ================= */
+$$('.lang-switch button').forEach(b => b.onclick = () => {
+  $$('.lang-switch button').forEach(x => x.classList.toggle('active', x === b));
+  $$('.lang-block').forEach(bl => bl.hidden = bl.dataset.lang !== b.dataset.lang);
+});
+
 /* ================= GO ! ================= */
 renderHeader();
 renderFooter();

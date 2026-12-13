@@ -452,3 +452,66 @@ a{color:inherit}
 .lb-content.with-info .lb-flip{width:fit-content;max-width:100%;margin:0 auto}
 .lb-content.with-info .lb-face{width:auto}
 .lb-content.with-info .lb-face img{width:auto;max-width:100%;max-height:72vh;height:auto}
+
+/* ================= PROFIL POSTCROSSING ================= */
+.profil{display:grid;grid-template-columns:minmax(280px,.8fr) 1.6fr;gap:3.5rem;align-items:start;margin:0 0 5rem;padding-top:3rem;border-top:1px solid var(--line)}
+.profil-card{
+  position:sticky;top:90px;background:#fdfbf6;padding:2.2rem 2rem 2rem;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:.6rem;align-items:flex-start;
+}
+.profil-card::before{content:'';position:absolute;left:0;right:0;top:0;height:7px;
+  background:repeating-linear-gradient(-45deg,var(--rose) 0 10px,transparent 10px 20px,var(--blue) 20px 30px,transparent 30px 40px);opacity:.8}
+.profil-stamp{
+  position:absolute;top:1.6rem;right:1.6rem;width:66px;height:80px;padding:8px;transform:rotate(5deg);
+  background:radial-gradient(circle,transparent 0 3.2px,#fbf8f1 3.6px) -5px -5px/10px 10px;filter:drop-shadow(0 3px 5px rgba(43,38,34,.2));
+}
+.profil-stamp::before{content:'';position:absolute;inset:8px;background:#f1e2d6}
+.profil-stamp .paint{position:absolute;inset:8px;clip-path:inset(0)}
+.profil-stamp span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:2rem;color:#fbf8f1}
+.profil-name{font-family:var(--serif);font-weight:400;font-style:italic;font-size:2.6rem;line-height:1;margin:0 0 .6rem}
+.profil-facts{margin:0 0 .6rem;width:100%;border-top:1px solid var(--line)}
+.profil-facts div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.profil-facts dt{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);align-self:center}
+.profil-facts dd{margin:0;font-family:var(--serif);font-size:1.1rem;text-align:right}
+.profil-badge{font-size:.85rem;color:var(--sage);font-weight:600;margin:.2rem 0 .8rem}
+.profil-badge em{font-weight:400;color:var(--ink-soft)}
+.btn-solid{
+  display:inline-block;text-decoration:none;background:var(--ink);color:var(--paper);padding:.85rem 1.4rem;
+  font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:.3s;margin-bottom:.4rem;
+}
+.btn-solid:hover{background:var(--rose)}
+.lang-switch{display:inline-flex;gap:1.6rem;margin-bottom:1.6rem;border-bottom:1px solid var(--line);width:100%}
+.lang-switch button{border:0;background:none;padding:.4rem 0 .7rem;font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1.5px solid transparent;margin-bottom:-1px}
+.lang-switch button.active{color:var(--ink);border-color:var(--rose)}
+.profil-hello{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 2.2rem}
+.wish-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.wish{padding:1.6rem 1.6rem 1.2rem;background:var(--tint)}
+.wish.yes{--tint:#e3eadc;--tone:var(--sage)}
+.wish.no{--tint:#f2e2da;--tone:var(--rose)}
+.wish h3,.questions h3{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--tone,var(--blue));margin:0 0 1rem}
+.wish ul{list-style:none;margin:0;padding:0}
+.wish li{position:relative;padding:0 0 .75rem 1.6rem;line-height:1.5;font-size:.95rem}
+.wish.yes li::before{content:'✓';position:absolute;left:0;color:var(--sage);font-weight:600}
+.wish.no li::before{content:'✕';position:absolute;left:0;color:var(--rose);font-size:.85rem;top:.1rem}
+.wish b{font-weight:600}
+.questions{padding:1.6rem 0 0;border-top:1px solid var(--line)}
+.questions ol{margin:0;padding:0;list-style:none;counter-reset:q}
+.questions li{counter-increment:q;font-family:var(--serif);font-size:1.3rem;padding:.6rem 0 .6rem 2.6rem;position:relative;border-bottom:1px solid var(--line)}
+.questions li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:.95rem;font-family:var(--sans);font-size:.7rem;letter-spacing:.15em;color:var(--blue);font-weight:600}
+.profil-sign{font-family:var(--hand);font-size:2rem;color:var(--rose);margin:1.6rem 0 0;text-align:right}
+
+/* bandeau d'invitation (accueil) */
+.invite{position:relative;overflow:hidden;isolation:isolate;background:#f2e2da;padding:clamp(2rem,5vw,3.5rem);display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:end}
+.invite .paint{inset:-40% -10% -40% 45%;z-index:-1;opacity:.5}
+.invite h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(2.4rem,5vw,3.8rem);line-height:1;margin:0 0 1rem}
+.invite p{margin:0;max-width:44ch;color:var(--ink-soft);font-size:1.05rem}
+.invite .kicker{color:var(--rose)}
+.invite-actions{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+@media (max-width:980px){
+  .profil{grid-template-columns:1fr}
+  .profil-card{position:relative;top:0}
+  .wish-grid{grid-template-columns:1fr}
+  .invite{grid-template-columns:1fr}
+}
+.invite .paint{inset:-30% -20% -30% 25%;opacity:.55;background:radial-gradient(ellipse at 65% 50%,#e48a6d,transparent 55%),radial-gradient(circle at 85% 80%,var(--rose),transparent 40%)}
+.profil-card .btn-solid{width:100%;text-align:center;font-size:.7rem;letter-spacing:.12em}
