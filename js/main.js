@@ -62,7 +62,10 @@ function renderHeader() {
   const h = $('#site-header'); if (!h) return;
   h.className = 'nav';
   h.innerHTML = `
-    <a href="index.html" class="nav-logo">${logoHtml()}</a>
+    <div class="announce"><a href="postcrossing.html#profil">✉ Ouverte aux échanges directs — envoie-moi une carte&nbsp;!</a></div>
+    <div class="nav-top">
+      <a href="index.html" class="nav-logo">${logoHtml()}</a>
+    </div>
     <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="nav-links">
       ${MENU.map(m => `
@@ -77,7 +80,7 @@ function renderFooter() {
   const f = $('#site-footer'); if (!f) return;
   f.className = 'footer';
   f.innerHTML = `<div class="footer-inner">
-    <p class="footer-sign">${esc(CONFIG.prenom)}</p>
+    <p class="footer-sign">${logoHtml()}</p>
     <div class="footer-links">${MENU.map(m => `<a href="${m.href}">${m.label}</a>`).join('')}</div>
     <p class="footer-bottom">${esc(CONFIG.titre)} · ${new Date().getFullYear()}</p></div>`;
 }
@@ -258,13 +261,12 @@ function renderCollage() {
   const photos = [
     ...CARTES.filter(c => c.recto).map(c => ({ src: c.recto, d: c.recuLe || c.envoyeLe, label: nomPays(c.pays), href: c.type === 'recue' ? 'postcrossing-recues.html' : 'postcrossing-envoyees.html' })),
     ...ECH.filter(e => e.recto).map(e => ({ src: e.recto, d: e.date, label: e.personne, href: e.type === 'recue' ? 'echange-recues.html' : 'echange-envoyees.html' }))
-  ].sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 5);
+  ].sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 8);
   const POS = [
-    { x: 50, y: 50, r: -2, w: 30, z: 6 },
-    { x: 23, y: 40, r: -8, w: 23, z: 3 },
-    { x: 77, y: 38, r: 7, w: 23, z: 3 },
-    { x: 34, y: 72, r: 5, w: 20, z: 4 },
-    { x: 67, y: 73, r: -5, w: 20, z: 4 }
+    { x: 11, y: 30, r: -6, w: 17, z: 2 }, { x: 89, y: 30, r: 6, w: 17, z: 2 },
+    { x: 28, y: 74, r: 4, w: 16, z: 3 }, { x: 72, y: 74, r: -4, w: 16, z: 3 },
+    { x: 29, y: 24, r: 5, w: 14, z: 1 }, { x: 71, y: 24, r: -5, w: 14, z: 1 },
+    { x: 10, y: 78, r: 6, w: 15, z: 2 }, { x: 90, y: 78, r: -6, w: 15, z: 2 }
   ];
   const style = (i) => `--x:${POS[i].x}%;--y:${POS[i].y}%;--r:${POS[i].r}deg;--w:${POS[i].w}%;z-index:${POS[i].z};animation-delay:${i * 120}ms`;
   if (!photos.length) {
@@ -274,6 +276,17 @@ function renderCollage() {
   el.innerHTML = photos.map((p, i) => `
     <a class="cc" href="${p.href}" title="${esc(p.label)}" style="${style(i)}">
       <img src="${esc(p.src)}" alt="${esc(p.label)}">
+    </a>`).join('');
+}
+
+function renderLatest() {
+  const g = $('#latest-tiles'); if (!g) return;
+  const l = CARTES.filter(c => c.type === 'recue').map(fichePostcrossing)
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 4);
+  g.innerHTML = l.map((f, i) => `
+    <a class="tile" href="postcrossing-recues.html" style="animation-delay:${i * 80}ms">
+      <div class="tile-bg"><div class="tile-card">${imgOu(f.recto, f.titre)}</div></div>
+      <b>${esc(f.titre)}</b><span>${dateFr(f.date)}</span>
     </a>`).join('');
 }
 
@@ -363,6 +376,7 @@ renderFooter();
 remplirConfig();
 stats();
 renderCollage();
+renderLatest();
 renderTimbres();
 renderScrap();
 renderCartes();

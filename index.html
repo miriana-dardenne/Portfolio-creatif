@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23c8553d'/><text x='50' y='68' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='52' fill='%23f6f1e7'>a</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Caveat:wght@500&family=Parisienne&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="index">
@@ -20,15 +20,23 @@
   </svg>
   <header id="site-header"></header>
   <main class="page">
-    <section class="hero2">
-      <div class="collage" id="hero-collage" aria-label="Mes dernières cartes"></div>
-      <svg class="hc-postmark hero2-mark" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
-        <circle cx="100" cy="100" r="88" /><circle cx="100" cy="100" r="56" />
-        <text><textPath href="#circ">POSTCROSSING · TIMBRES · ÉCHANGES · AQUARELLE ·</textPath></text>
-        <text x="100" y="108" text-anchor="middle" class="pm-center">✶</text>
-      </svg>
-      <a class="scroll-hint" href="#chiffres" aria-label="Descendre">↓</a>
+    <section class="hero3">
+      <div class="mosaic" id="hero-collage" aria-label="Mes dernières cartes"></div>
+      <div class="hero-frame scallop">
+        <div class="hf-inner">
+          <p class="script">bienvenue chez</p>
+          <h1 class="hf-title" data-cfg="logo">mii.eu</h1>
+          <p class="hf-sub">Postcrossing · échanges · timbres · aquarelles</p>
+          <a class="pill" href="postcrossing.html">Voir mes cartes</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="band"><span>Dernières arrivées</span></div>
+
+    <section class="section latest">
+      <div class="tiles" id="latest-tiles"></div>
+      <p class="center"><a class="pill dark" href="postcrossing-recues.html">Toutes les cartes reçues</a></p>
     </section>
 
     <section class="section big-numbers" id="chiffres">
@@ -41,43 +49,33 @@
       </dl>
     </section>
 
-    <section class="section">
-      <div class="section-head split">
-        <p class="kicker">Sommaire</p>
-        <h2>Entrer dans l'atelier</h2>
-      </div>
-      <nav class="index-list">
-        <a href="postcrossing.html" class="tone-rose"><span class="n">01</span><b>Postcrossing</b><em>cartes reçues &amp; envoyées</em><i>→</i></a>
-        <a href="echange-direct.html" class="tone-sage"><span class="n">02</span><b>Échange direct</b><em>cartes échangées de personne à personne</em><i>→</i></a>
-        <a href="timbres.html" class="tone-rose"><span class="n">03</span><b>Timbres</b><em>ma collection, pays par pays</em><i>→</i></a>
-        <a href="aquarelles.html" class="tone-blue"><span class="n">04</span><b>Aquarelles</b><em>pigments &amp; papier coton</em><i>→</i></a>
-        <a href="scrapbooking.html" class="tone-ochre"><span class="n">05</span><b>Scrapbooking</b><em>papiers, rubans &amp; souvenirs</em><i>→</i></a>
-        <a href="contact.html" class="tone-plum"><span class="n">06</span><b>Contact</b><em>s'écrire</em><i>→</i></a>
+    <svg class="dotted-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path class="fill" d="M0 30 Q 50 0 100 30 T 200 30 T 300 30 T 400 30 T 500 30 T 600 30 T 700 30 T 800 30 T 900 30 T 1000 30 T 1100 30 T 1200 30 V60 H0Z"/>
+      <path class="line" d="M0 22 Q 50 -8 100 22 T 200 22 T 300 22 T 400 22 T 500 22 T 600 22 T 700 22 T 800 22 T 900 22 T 1000 22 T 1100 22 T 1200 22"/>
+    </svg>
+    <section class="sommaire-zone">
+      <p class="kicker center">Sommaire</p>
+      <h2 class="script-title">Entrer dans l'atelier</h2>
+      <nav class="icon-row">
+        <a href="postcrossing.html"><span class="ico"><svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="32" rx="2"/><path d="M8 18l24 17 24-17"/><path d="M8 46l17-14M56 46L39 32"/></svg></span><b>Postcrossing</b><i>Découvrir →</i></a>
+        <a href="echange-direct.html"><span class="ico"><svg viewBox="0 0 64 64"><rect x="6" y="12" width="30" height="20" rx="2"/><path d="M6 14l15 10 15-10"/><rect x="28" y="32" width="30" height="20" rx="2"/><path d="M28 34l15 10 15-10"/><path d="M46 14c6 0 10 4 10 10M18 50c-6 0-10-4-10-10"/><path d="M52 21l4 3 3-4M12 43l-4-3-3 4"/></svg></span><b>Échange direct</b><i>Découvrir →</i></a>
+        <a href="timbres.html"><span class="ico"><svg viewBox="0 0 64 64"><path d="M14 8h36v48H14z" stroke-dasharray="3 3"/><rect x="19" y="13" width="26" height="30"/><path d="M19 38l8-9 6 6 4-4 8 9"/><circle cx="38" cy="20" r="3"/><path d="M22 50h20"/></svg></span><b>Timbres</b><i>Découvrir →</i></a>
+        <a href="aquarelles.html"><span class="ico"><svg viewBox="0 0 64 64"><path d="M44 8l10 10-22 22-10-10z"/><path d="M22 30c-6 0-10 4-10 10 0 5-3 8-6 10 10 2 22 0 26-10"/><path d="M40 12l10 10"/></svg></span><b>Aquarelles</b><i>Découvrir →</i></a>
+        <a href="scrapbooking.html"><span class="ico"><svg viewBox="0 0 64 64"><circle cx="18" cy="46" r="8"/><circle cx="46" cy="46" r="8"/><path d="M23 40L48 8M41 40L16 8"/><path d="M30 31h4"/></svg></span><b>Scrapbooking</b><i>Découvrir →</i></a>
+        <a href="contact.html"><span class="ico"><svg viewBox="0 0 64 64"><path d="M32 52S10 38 10 24c0-7 5-12 11-12 5 0 9 3 11 7 2-4 6-7 11-7 6 0 11 5 11 12 0 14-22 28-22 28z"/><path d="M24 26c0-3 2-5 5-5"/></svg></span><b>Contact</b><i>Écrire →</i></a>
       </nav>
-    </section>
 
-    <section class="section">
       <div class="invite">
-        <div class="paint p-rose"></div>
         <div class="invite-text">
           <p class="kicker">Postcrossers, bienvenue</p>
           <h2>Envoie-moi une carte&nbsp;!</h2>
           <p>Un paysage de ton pays, un peu de magie de Noël, quelques stickers… Découvre ce qui me fait plaisir.</p>
         </div>
         <div class="invite-actions">
-          <a class="btn-solid" href="postcrossing.html#profil">Ma liste d’envies →</a>
+          <a class="pill dark" href="postcrossing.html#profil">Ma liste d’envies</a>
           <a class="link-arrow" href="https://www.postcrossing.com/user/miieuu298" target="_blank" rel="noopener">miieuu298 sur Postcrossing →</a>
         </div>
       </div>
-    </section>
-
-    <section class="section tone-bg tone-rose">
-      <div class="section-head split">
-        <p class="kicker">Boîte aux lettres</p>
-        <h2>Dernières arrivées</h2>
-        <a class="link-arrow" href="postcrossing-recues.html">Toutes les cartes reçues →</a>
-      </div>
-      <div class="cards-grid" id="cards-grid" data-source="postcrossing" data-type="recue" data-limit="3"></div>
     </section>
   </main>
   <footer id="site-footer"></footer>
