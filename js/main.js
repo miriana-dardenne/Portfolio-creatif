@@ -20,6 +20,7 @@ const dateFr = d => {
 const joursEntre = (a, b) => (a && b) ? Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5) : null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ECH = typeof ECHANGES !== 'undefined' ? ECHANGES : [];
+const TIMB = typeof TIMBRES !== 'undefined' ? TIMBRES : [];
 
 /* --- tache d'aquarelle quand il n'y a pas encore de photo --- */
 const PALETTES = [
@@ -47,15 +48,21 @@ const MENU = [
       { href: 'echange-recues.html', label: 'Cartes reçues' },
       { href: 'echange-envoyees.html', label: 'Cartes envoyées' }
     ] },
+  { href: 'timbres.html', label: 'Timbres', c: 'var(--rose)', pages: ['timbres'] },
   { href: 'aquarelles.html', label: 'Aquarelles', c: 'var(--blue)', pages: ['aquarelles'] },
   { href: 'scrapbooking.html', label: 'Scrapbooking', c: 'var(--ochre)', pages: ['scrapbooking'] },
   { href: 'contact.html', label: 'Contact', c: 'var(--plum)', pages: ['contact'] }
 ];
+function logoHtml() {
+  const t = CONFIG.logo || CONFIG.prenom;
+  const i = t.indexOf('.');
+  return i > 0 ? `${esc(t.slice(0, i))}<span class="dot">.</span>${esc(t.slice(i + 1))}` : esc(t);
+}
 function renderHeader() {
   const h = $('#site-header'); if (!h) return;
   h.className = 'nav';
   h.innerHTML = `
-    <a href="index.html" class="nav-logo">${esc(CONFIG.prenom)}</a>
+    <a href="index.html" class="nav-logo">${logoHtml()}</a>
     <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="nav-links">
       ${MENU.map(m => `
@@ -105,6 +112,7 @@ function stats() {
     exRecues: ECH.filter(e => e.type === 'recue').length,
     exEnvoyees: ECH.filter(e => e.type === 'envoyee').length,
     exPersonnes: new Set(ECH.map(e => e.personne)).size,
+    timbres: TIMB.length,
     aqua: AQUARELLES.length
   };
   $$('[data-stat]').forEach(el => {
@@ -244,6 +252,56 @@ $$('#map-filter button').forEach(b => b.onclick = () => {
   dessinerCarte();
 });
 
+/* ================= ACCUEIL : collage des dernières cartes ================= */
+function renderCollage() {
+  const el = $('#hero-collage'); if (!el) return;
+  const photos = [
+    ...CARTES.filter(c => c.recto).map(c => ({ src: c.recto, d: c.recuLe || c.envoyeLe, label: nomPays(c.pays), href: c.type === 'recue' ? 'postcrossing-recues.html' : 'postcrossing-envoyees.html' })),
+    ...ECH.filter(e => e.recto).map(e => ({ src: e.recto, d: e.date, label: e.personne, href: e.type === 'recue' ? 'echange-recues.html' : 'echange-envoyees.html' }))
+  ].sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 5);
+  const POS = [
+    { x: 50, y: 50, r: -2, w: 30, z: 6 },
+    { x: 23, y: 40, r: -8, w: 23, z: 3 },
+    { x: 77, y: 38, r: 7, w: 23, z: 3 },
+    { x: 34, y: 72, r: 5, w: 20, z: 4 },
+    { x: 67, y: 73, r: -5, w: 20, z: 4 }
+  ];
+  const style = (i) => `--x:${POS[i].x}%;--y:${POS[i].y}%;--r:${POS[i].r}deg;--w:${POS[i].w}%;z-index:${POS[i].z};animation-delay:${i * 120}ms`;
+  if (!photos.length) {
+    el.innerHTML = ['Bonjour', 'Hello', 'Hallo'].map((t, i) => `<div class="cc" style="${style(i)}">${placeholder(t)}</div>`).join('');
+    return;
+  }
+  el.innerHTML = photos.map((p, i) => `
+    <a class="cc" href="${p.href}" title="${esc(p.label)}" style="${style(i)}">
+      <img src="${esc(p.src)}" alt="${esc(p.label)}">
+    </a>`).join('');
+}
+
+/* ================= TIMBRES ================= */
+function renderTimbres() {
+  const g = $('#stamps-grid'); if (!g) return;
+  const sel = $('#stamp-country');
+  if (sel && sel.options.length === 1) {
+    [...new Set(TIMB.map(t => t.pays))].sort((a, b) => nomPays(a).localeCompare(nomPays(b), 'fr'))
+      .forEach(p => sel.insertAdjacentHTML('beforeend', `<option value="${esc(p)}">${esc(nomPays(p))}</option>`));
+  }
+  const f = sel?.value || '';
+  const liste = TIMB.filter(t => !f || t.pays === f);
+  const nbPays = new Set(TIMB.map(t => t.pays)).size;
+  const cpt = $('#stamp-count');
+  if (cpt) cpt.textContent = `${liste.length} timbre${liste.length > 1 ? 's' : ''}${f ? '' : ` · ${nbPays} pays`}`;
+  g.innerHTML = liste.map((t, i) => `
+    <div class="stamp" data-i="${TIMB.indexOf(t)}" style="animation-delay:${Math.min(i, 16) * 40}ms">
+      <div class="stamp-frame"><div class="pic">${imgOu(t.image, t.theme || nomPays(t.pays))}</div></div>
+      <div class="info"><b>${esc(nomPays(t.pays))}${t.annee ? ' · ' + esc(t.annee) : ''}</b><span>${esc(t.theme || '')}</span></div>
+    </div>`).join('') || '<p class="empty">Ma collection arrive bientôt ici.</p>';
+  g.querySelectorAll('.stamp').forEach(el => el.onclick = () => {
+    const t = TIMB[el.dataset.i];
+    ouvrirLightbox(imgOu(t.image, t.theme || nomPays(t.pays)), null, `${esc(t.theme || nomPays(t.pays))}<small>${esc(nomPays(t.pays))}${t.annee ? ' · ' + esc(t.annee) : ''}</small>`);
+  });
+}
+$('#stamp-country')?.addEventListener('change', renderTimbres);
+
 /* ================= SCRAPBOOKING ================= */
 function renderScrap() {
   const g = $('#scrap-grid'); if (!g) return;
@@ -304,6 +362,8 @@ renderHeader();
 renderFooter();
 remplirConfig();
 stats();
+renderCollage();
+renderTimbres();
 renderScrap();
 renderCartes();
 renderAquarelles();

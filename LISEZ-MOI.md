@@ -16,6 +16,7 @@ postcrossing-envoyees.html  ←   └ Cartes envoyées
 echange-direct.html         ← Échange direct (présentation)
 echange-recues.html         ←   └ Cartes reçues (avec la fiche de chaque personne)
 echange-envoyees.html       ←   └ Cartes envoyées
+timbres.html                ← Timbres (ta collection)
 aquarelles.html             ← Aquarelles
 scrapbooking.html           ← Scrapbooking
 contact.html                ← Contact
@@ -80,6 +81,16 @@ Dans `js/data.js`, partie `ECHANGES` (remplace les 2 exemples) :
 ```
 
 Quand on clique sur la carte, une fiche s'ouvre avec toutes ces infos sur la personne.
+
+## 🏷 Ajouter un timbre
+
+Mets la photo dans `images/timbres/`, puis dans `js/data.js`, partie `TIMBRES`, ajoute une ligne :
+
+```js
+{ pays: "JP", annee: 2024, theme: "Fleurs de cerisier", image: "images/timbres/japon-fleurs.jpg" },
+```
+
+Le compteur, le filtre par pays et la page se mettent à jour tout seuls.
 
 ## 🎨 Ajouter une aquarelle
 

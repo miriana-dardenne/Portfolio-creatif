@@ -567,3 +567,49 @@ a{color:inherit}
 .questions li::before{color:var(--rose)}
 .questions h3{color:var(--ink-soft)}
 .p-blue{background:radial-gradient(circle at 25% 60%,#c3ae9c,transparent 55%),radial-gradient(circle at 75% 30%,#a69283,transparent 60%),radial-gradient(circle at 60% 85%,#e2d3c3,transparent 50%)}
+
+/* ================= LOGO mii.eu ================= */
+.nav-logo::after{content:none}
+.nav-logo .dot{color:var(--rose);font-style:normal}
+
+/* ================= ACCUEIL : photos au centre ================= */
+.hero2{position:relative;min-height:calc(100vh - 66px);display:flex;align-items:center;justify-content:center;padding:2rem 1rem 4rem;overflow:hidden}
+.collage{position:relative;width:min(1150px,96vw);height:min(78vh,720px)}
+.cc{
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);
+  transform:translate(-50%,-50%) rotate(var(--r));
+  background:#fdfbf6;padding:9px;box-shadow:0 2px 4px rgba(47,42,38,.08),0 22px 40px -20px rgba(47,42,38,.5);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;animation:ccIn 1s cubic-bezier(.2,.7,.2,1) backwards;display:block;
+}
+.cc img{width:100%;height:auto;max-height:52vh;object-fit:contain}
+.cc .ph{aspect-ratio:3/2}
+.cc:hover{transform:translate(-50%,-54%) rotate(0deg) scale(1.04);z-index:10!important;box-shadow:0 2px 4px rgba(47,42,38,.08),0 34px 60px -24px rgba(47,42,38,.6)}
+@keyframes ccIn{from{opacity:0;transform:translate(-50%,-40%) rotate(0deg)}}
+.hero2-mark{position:absolute;width:150px;right:5%;bottom:6%;top:auto;left:auto;z-index:1}
+.scroll-hint{
+  position:absolute;bottom:1.4rem;left:50%;translate:-50% 0;text-decoration:none;font-size:1.3rem;color:var(--ink-soft);
+  width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;animation:bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* grands chiffres */
+.big-numbers{padding-top:4rem;padding-bottom:4rem}
+.big-stats{display:grid;grid-template-columns:repeat(5,1fr);margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.big-stats div{padding:2.4rem 1rem 2rem;text-align:center;border-right:1px solid var(--line)}
+.big-stats div:last-child{border-right:0}
+.big-stats dd{margin:0;font-family:var(--serif);font-size:clamp(3.4rem,8vw,6.5rem);line-height:.9}
+.big-stats dt{margin-top:.8rem;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);font-weight:600}
+
+@media (max-width:860px){
+  .collage{height:520px}
+  .cc{width:calc(var(--w) * 1.6)}
+  .hero2-mark{width:100px;right:2%;bottom:3%}
+  .big-stats{grid-template-columns:repeat(2,1fr)}
+  .big-stats div:nth-child(2n){border-right:0}
+  .big-stats div{border-bottom:1px solid var(--line)}
+  .big-stats div:last-child{grid-column:1/-1}
+}
+@media (max-width:520px){
+  .collage{height:420px}
+  .cc{width:calc(var(--w) * 1.9)}
+}

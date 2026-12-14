@@ -20,32 +20,25 @@
   </svg>
   <header id="site-header"></header>
   <main class="page">
-    <section class="hero">
-      <div class="hero-text">
-        <p class="kicker">Carnet de créativité — <span data-year></span></p>
-        <h1 class="hero-title"><span data-cfg="prenom">Mon Atelier</span></h1>
-        <p class="hero-sub" data-cfg="titre"></p>
-        <p class="hero-tags" data-cfg="sousTitre"></p>
-        <dl class="hero-stats">
-          <div><dt>Cartes</dt><dd data-stat="cartes">0</dd></div>
-          <div><dt>Pays</dt><dd data-stat="pays">0</dd></div>
-          <div><dt>Échanges</dt><dd data-stat="echanges">0</dd></div>
-          <div><dt>Aquarelles</dt><dd data-stat="aqua">0</dd></div>
-        </dl>
-      </div>
-      <div class="hero-collage" aria-hidden="true">
-        <div class="hc-card c1"><div class="paint p-rose"></div><span>Bonjour</span></div>
-        <div class="hc-card c2"><div class="paint p-blue"></div><span>Hello</span></div>
-        <div class="hc-card c3"><div class="paint p-ochre"></div><span>Hallo</span></div>
-        <div class="hc-stamp"><div class="paint p-sage"></div></div>
-        <svg class="hc-postmark" viewBox="0 0 200 200">
-          <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
-          <circle cx="100" cy="100" r="88" />
-          <circle cx="100" cy="100" r="56" />
-          <text><textPath href="#circ">POSTCROSSING · AQUARELLE · ÉCHANGES · PAPIER ·</textPath></text>
-          <text x="100" y="108" text-anchor="middle" class="pm-center">✶</text>
-        </svg>
-      </div>
+    <section class="hero2">
+      <div class="collage" id="hero-collage" aria-label="Mes dernières cartes"></div>
+      <svg class="hc-postmark hero2-mark" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <circle cx="100" cy="100" r="88" /><circle cx="100" cy="100" r="56" />
+        <text><textPath href="#circ">POSTCROSSING · TIMBRES · ÉCHANGES · AQUARELLE ·</textPath></text>
+        <text x="100" y="108" text-anchor="middle" class="pm-center">✶</text>
+      </svg>
+      <a class="scroll-hint" href="#chiffres" aria-label="Descendre">↓</a>
+    </section>
+
+    <section class="section big-numbers" id="chiffres">
+      <dl class="big-stats">
+        <div><dd data-stat="cartes">0</dd><dt>Cartes</dt></div>
+        <div><dd data-stat="pays">0</dd><dt>Pays</dt></div>
+        <div><dd data-stat="echanges">0</dd><dt>Échanges</dt></div>
+        <div><dd data-stat="timbres">0</dd><dt>Timbres</dt></div>
+        <div><dd data-stat="aqua">0</dd><dt>Aquarelles</dt></div>
+      </dl>
     </section>
 
     <section class="section">
@@ -56,9 +49,10 @@
       <nav class="index-list">
         <a href="postcrossing.html" class="tone-rose"><span class="n">01</span><b>Postcrossing</b><em>cartes reçues &amp; envoyées</em><i>→</i></a>
         <a href="echange-direct.html" class="tone-sage"><span class="n">02</span><b>Échange direct</b><em>cartes échangées de personne à personne</em><i>→</i></a>
-        <a href="aquarelles.html" class="tone-blue"><span class="n">03</span><b>Aquarelles</b><em>pigments &amp; papier coton</em><i>→</i></a>
-        <a href="scrapbooking.html" class="tone-ochre"><span class="n">04</span><b>Scrapbooking</b><em>papiers, rubans &amp; souvenirs</em><i>→</i></a>
-        <a href="contact.html" class="tone-plum"><span class="n">05</span><b>Contact</b><em>s'écrire</em><i>→</i></a>
+        <a href="timbres.html" class="tone-rose"><span class="n">03</span><b>Timbres</b><em>ma collection, pays par pays</em><i>→</i></a>
+        <a href="aquarelles.html" class="tone-blue"><span class="n">04</span><b>Aquarelles</b><em>pigments &amp; papier coton</em><i>→</i></a>
+        <a href="scrapbooking.html" class="tone-ochre"><span class="n">05</span><b>Scrapbooking</b><em>papiers, rubans &amp; souvenirs</em><i>→</i></a>
+        <a href="contact.html" class="tone-plum"><span class="n">06</span><b>Contact</b><em>s'écrire</em><i>→</i></a>
       </nav>
     </section>
 

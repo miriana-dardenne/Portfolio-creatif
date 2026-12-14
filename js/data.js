@@ -11,6 +11,7 @@
    ===================================================================== */
 
 const CONFIG = {
+  logo: "mii.eu",                              // ← le nom en haut à gauche
   prenom: "Miriana",
   titre: "Carnet de créativité",
   sousTitre: "postcrossing · échanges · aquarelles · papier",
@@ -74,6 +75,16 @@ const ECHANGES = [
     aPropos: "",
     lien: "" }
 ]
+
+/* =====================================================================
+   TIMBRES  — ta collection
+   pays : code à 2 lettres · annee : facultatif · theme : ce que montre le timbre
+   image : photo dans images/timbres/  (ex : "images/timbres/japon-fleurs.jpg")
+   Ajoute une ligne par timbre :
+   { pays: "JP", annee: 2024, theme: "Fleurs de cerisier", image: "images/timbres/japon-fleurs.jpg" },
+   ===================================================================== */
+const TIMBRES = [
+];
 
 /* ----------------------  AQUARELLES  ---------------------- */
 const AQUARELLES = [
