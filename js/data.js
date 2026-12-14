@@ -30,6 +30,7 @@ const CONFIG = {
    ===================================================================== */
 const CARTES = [
   /* ---------- reçues ---------- */
+  { type: "recue", id: "DE-nouvelle-2026-12-14", membre: "", pays: "DE", envoyeLe: "", recuLe: "2026-12-14", recto: "images/postcrossing/recues/DE-nouvelle-2026-12-14.jpg", verso: "", message: "", aPropos: "" },  // ← mets le vrai n° de carte et le pseudo
   { type: "recue", id: "DE-17386440", membre: "Griseknoen",           pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/DE-17386440.jpg", verso: "", message: "", aPropos: "" },
   { type: "recue", id: "DE-17386320", membre: "4Angelika",            pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/DE-17386320.jpg", verso: "", message: "", aPropos: "" },
   { type: "recue", id: "CH-919226",   membre: "Nathalie28",           pays: "CH", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/CH-919226.jpg", verso: "", message: "", aPropos: "" },
@@ -65,20 +66,14 @@ const CARTES = [
    description : la carte en quelques mots (s'affiche sur la vignette)
    aPropos : qui est cette personne, comment vous vous êtes rencontrées…
    lien : son Instagram / profil (facultatif, adresse complète https://...)
-   ⚠ Ce sont des EXEMPLES : remplace-les par tes vrais échanges
    ===================================================================== */
 const ECHANGES = [
-  { type: "recue", personne: "Prénom de la personne", pays: "IT", ville: "Florence", date: "2026-11-15",
+  { type: "recue", personne: "Salomée", pays: "FR", ville: "Fondettes", date: "2026-12-14",
     recto: "", verso: "",
-    description: "Une carte aquarellée du Ponte Vecchio, avec un sachet de thé glissé dans l'enveloppe.",
-    aPropos: "Rencontrée sur un groupe d'échange de cartes. Elle collectionne les cartes de phares et adore le scrapbooking.",
-    lien: "" },
-  { type: "envoyee", personne: "Prénom de la personne", pays: "IT", ville: "Florence", date: "2026-11-02",
-    recto: "", verso: "",
-    description: "Une de mes aquarelles de lavande, avec des washi tapes et un petit mot.",
-    aPropos: "Notre premier échange direct ! On s'écrit maintenant tous les mois.",
+    description: "Mon tout premier échange direct !",
+    aPropos: "",
     lien: "" }
-];
+]
 
 /* ----------------------  AQUARELLES  ---------------------- */
 const AQUARELLES = [

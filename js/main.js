@@ -23,8 +23,8 @@ const ECH = typeof ECHANGES !== 'undefined' ? ECHANGES : [];
 
 /* --- tache d'aquarelle quand il n'y a pas encore de photo --- */
 const PALETTES = [
-  ['#c8553d', '#e7bd62', '#f0c3a6'], ['#2f4b7c', '#9db694', '#a9bcd8'], ['#7a4f74', '#d99a8b', '#e8c7b8'],
-  ['#c9932f', '#c8553d', '#f3e1b8'], ['#6f8f6a', '#2f4b7c', '#cfdcc7'], ['#d99a8b', '#7a4f74', '#f2d6c9']
+  ['#c49a86', '#d9c2a5', '#e8d9c8'], ['#a8a493', '#c9b8a3', '#e3dbcd'], ['#b89a8f', '#d3bfae', '#ece1d4'],
+  ['#c2a682', '#c49a86', '#ebe0cf'], ['#a3a891', '#bfa898', '#e1ddcf'], ['#c9ab9c', '#b3a08f', '#efe4d8']
 ];
 const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
 function placeholder(label) {
@@ -123,22 +123,22 @@ function fichePostcrossing(c) {
     date: recue ? c.recuLe : c.envoyeLe,
     etiquette: recue ? 'Reçue de' : 'Envoyée à',
     titre: nomPays(c.pays),
-    coin: c.id,
-    ligne: `${recue ? 'de' : 'pour'} <b>${esc(c.membre)}</b>${jours !== null ? ` · ${jours} jour${jours > 1 ? 's' : ''} de voyage` : ''}`,
+    coin: /^[A-Z]{2}-\d+$/.test(c.id) ? c.id : '',
+    ligne: `${c.membre ? `${recue ? 'de' : 'pour'} <b>${esc(c.membre)}</b>` : ''}${c.membre && jours !== null ? ' · ' : ''}${jours !== null ? `${jours} jour${jours > 1 ? 's' : ''} de voyage` : ''}`,
     recherche: [c.id, c.membre, c.pays, nomPays(c.pays), c.message].join(' '),
     info: `
       <p class="kicker">${recue ? 'Reçue de' : 'Envoyée à'}</p>
-      <h3>${esc(c.membre)}</h3>
+      <h3>${esc(c.membre || nomPays(c.pays))}</h3>
       <p class="lb-place">${esc(nomPays(c.pays))}</p>
       <dl class="lb-facts">
-        <div><dt>N° de carte</dt><dd>${esc(c.id)}</dd></div>
-        <div><dt>Envoyée le</dt><dd>${dateFr(c.envoyeLe)}</dd></div>
+        ${/^[A-Z]{2}-\d+$/.test(c.id) ? `<div><dt>N° de carte</dt><dd>${esc(c.id)}</dd></div>` : ''}
+        ${c.envoyeLe ? `<div><dt>Envoyée le</dt><dd>${dateFr(c.envoyeLe)}</dd></div>` : ''}
         <div><dt>Reçue le</dt><dd>${dateFr(c.recuLe)}</dd></div>
         ${jours !== null ? `<div><dt>Voyage</dt><dd>${jours} jour${jours > 1 ? 's' : ''}</dd></div>` : ''}
       </dl>
       ${c.message ? `<h4>Le message</h4><p class="lb-quote">${esc(c.message)}</p>` : ''}
       ${c.aPropos ? `<h4>À propos de ${esc(c.membre)}</h4><p>${esc(c.aPropos)}</p>` : ''}
-      <a class="link-arrow light" href="${lienPostcrossing(c.membre)}" target="_blank" rel="noopener">Voir son profil Postcrossing →</a>`
+      ${c.membre ? `<a class="link-arrow light" href="${lienPostcrossing(c.membre)}" target="_blank" rel="noopener">Voir son profil Postcrossing →</a>` : ''}`
   };
 }
 function ficheEchange(e) {
@@ -233,7 +233,7 @@ function dessinerCarte() {
   carte = new jsVectorMap({
     selector: '#world-map', map: 'world', zoomButtons: true, zoomOnScroll: false, backgroundColor: 'transparent',
     regionStyle: { initial: { fill: '#e4dccd', stroke: '#f6f1e7', strokeWidth: 0.7, fillOpacity: 1 }, hover: { fillOpacity: 0.75, cursor: 'pointer' } },
-    series: { regions: [{ attribute: 'fill', scale: { recu: col('--rose'), envoye: col('--blue'), deux: col('--plum') }, values: valeursCarte() }] },
+    series: { regions: [{ attribute: 'fill', scale: { recu: col('--map-recu'), envoye: col('--map-envoye'), deux: col('--map-deux') }, values: valeursCarte() }] },
     onRegionTooltipShow(event, tooltip, code) { tooltip.text(`${nomPays(code)} — ${detailPays(code)}`); },
     onRegionClick(event, code) { $('#map-caption').textContent = `${nomPays(code)} : ${detailPays(code)}`; }
   });
