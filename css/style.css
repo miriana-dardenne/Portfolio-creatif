@@ -789,3 +789,7 @@ a{color:inherit}
 .tile-card .ph{width:100%;border:3px solid var(--kelp)}
 .sommaire-zone .invite{padding:clamp(2rem,4vw,3rem);border:2px solid var(--olive);outline:1px solid var(--olive);outline-offset:-9px}
 .sommaire-zone + * , body[data-page="index"] .footer{margin-top:0}
+.latest{padding-bottom:1.5rem}
+.latest .tiles{margin-bottom:2rem}
+.latest .center{margin-top:0}
+.big-numbers{padding-top:1.5rem}
