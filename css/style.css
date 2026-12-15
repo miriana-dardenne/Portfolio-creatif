@@ -793,3 +793,26 @@ a{color:inherit}
 .latest .tiles{margin-bottom:2rem}
 .latest .center{margin-top:0}
 .big-numbers{padding-top:1.5rem}
+
+/* ================= TIMBRES : catégories + numéros ================= */
+#stamps-grid.stamps-grid{display:block}
+.stamp-group{margin-bottom:4rem}
+.stamp-cat{display:flex;align-items:baseline;justify-content:center;gap:1rem;margin:0 0 2.5rem;text-align:center;position:relative}
+.stamp-cat::before,.stamp-cat::after{content:'';flex:1;height:1px;background:var(--line);align-self:center}
+.stamp-cat span{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,5vw,3.6rem);color:var(--burgundy);line-height:1}
+.stamp-cat small{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.stamps-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:3rem 2.2rem;align-items:end}
+.stamp{position:relative;text-align:center}
+.stamp-num{
+  display:inline-block;margin-bottom:.8rem;font-size:.66rem;font-weight:600;letter-spacing:.2em;color:var(--paper);
+  background:var(--olive);padding:.3rem .7rem;border-radius:999px;
+}
+.stamp-real{transition:transform .45s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 8px 12px rgba(62,9,17,.22))}
+.stamp-real img{width:100%;height:auto;max-height:280px;object-fit:contain}
+.stamp:nth-child(3n+1) .stamp-real{transform:rotate(-2deg)}
+.stamp:nth-child(3n+2) .stamp-real{transform:rotate(1.5deg)}
+.stamp:hover .stamp-real{transform:translateY(-8px) rotate(0) scale(1.04)}
+.stamp .info{text-align:center}
+.lb-face img.lb-stamp{background:transparent}
+.lb-face:has(img.lb-stamp){background:transparent;padding:0;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+.lightbox{background:#260a0e!important}

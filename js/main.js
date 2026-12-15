@@ -140,7 +140,7 @@ function fichePostcrossing(c) {
     info: `
       <p class="kicker">${recue ? 'Reçue de' : 'Envoyée à'}</p>
       <h3>${esc(c.membre || nomPays(c.pays))}</h3>
-      <p class="lb-place">${esc(nomPays(c.pays))}</p>
+      ${c.membre ? `<p class="lb-place">${esc(nomPays(c.pays))}</p>` : '<p class="lb-place"></p>'}
       <dl class="lb-facts">
         ${/^[A-Z]{2}-\d+$/.test(c.id) ? `<div><dt>N° de carte</dt><dd>${esc(c.id)}</dd></div>` : ''}
         ${c.envoyeLe ? `<div><dt>Envoyée le</dt><dd>${dateFr(c.envoyeLe)}</dd></div>` : ''}
@@ -290,27 +290,46 @@ function renderLatest() {
     </a>`).join('');
 }
 
-/* ================= TIMBRES ================= */
+/* ================= TIMBRES (rangés par catégorie, numérotés) ================= */
+const numero = i => 'N° ' + String(i + 1).padStart(3, '0');
 function renderTimbres() {
   const g = $('#stamps-grid'); if (!g) return;
+  const cats = [...new Set(TIMB.map(t => t.categorie || 'Divers'))];
   const sel = $('#stamp-country');
   if (sel && sel.options.length === 1) {
-    [...new Set(TIMB.map(t => t.pays))].sort((a, b) => nomPays(a).localeCompare(nomPays(b), 'fr'))
-      .forEach(p => sel.insertAdjacentHTML('beforeend', `<option value="${esc(p)}">${esc(nomPays(p))}</option>`));
+    sel.options[0].textContent = 'Toutes les catégories';
+    cats.forEach(c => sel.insertAdjacentHTML('beforeend', `<option value="${esc(c)}">${esc(c)}</option>`));
   }
   const f = sel?.value || '';
-  const liste = TIMB.filter(t => !f || t.pays === f);
   const nbPays = new Set(TIMB.map(t => t.pays)).size;
   const cpt = $('#stamp-count');
-  if (cpt) cpt.textContent = `${liste.length} timbre${liste.length > 1 ? 's' : ''}${f ? '' : ` · ${nbPays} pays`}`;
-  g.innerHTML = liste.map((t, i) => `
-    <div class="stamp" data-i="${TIMB.indexOf(t)}" style="animation-delay:${Math.min(i, 16) * 40}ms">
-      <div class="stamp-frame"><div class="pic">${imgOu(t.image, t.theme || nomPays(t.pays))}</div></div>
-      <div class="info"><b>${esc(nomPays(t.pays))}${t.annee ? ' · ' + esc(t.annee) : ''}</b><span>${esc(t.theme || '')}</span></div>
-    </div>`).join('') || '<p class="empty">Ma collection arrive bientôt ici.</p>';
+  const n = TIMB.filter(t => !f || (t.categorie || 'Divers') === f).length;
+  if (cpt) cpt.textContent = `${n} timbre${n > 1 ? 's' : ''} · ${nbPays} pays`;
+
+  const carte = (t) => {
+    const i = TIMB.indexOf(t);
+    const pic = t.image
+      ? `<div class="stamp-real"><img src="${esc(t.image)}" alt="${esc(t.theme || '')}" loading="lazy"></div>`
+      : `<div class="stamp-frame"><div class="pic">${placeholder(t.theme || nomPays(t.pays))}</div></div>`;
+    return `
+    <div class="stamp" data-i="${i}" style="animation-delay:${Math.min(i, 16) * 40}ms">
+      <span class="stamp-num">${numero(i)}</span>
+      ${pic}
+      <div class="info"><b>${esc(nomPays(t.pays))}${t.valeur ? ' · ' + esc(t.valeur) : ''}${t.annee ? ' · ' + esc(t.annee) : ''}</b><span>${esc(t.theme || '')}</span></div>
+    </div>`;
+  };
+  g.innerHTML = cats.filter(c => !f || c === f).map(c => {
+    const l = TIMB.filter(t => (t.categorie || 'Divers') === c);
+    return `<section class="stamp-group">
+      <h2 class="stamp-cat"><span>${esc(c)}</span><small>${l.length} timbre${l.length > 1 ? 's' : ''}</small></h2>
+      <div class="stamps-row">${l.map(carte).join('')}</div>
+    </section>`;
+  }).join('') || '<p class="empty">Ma collection arrive bientôt ici.</p>';
+
   g.querySelectorAll('.stamp').forEach(el => el.onclick = () => {
-    const t = TIMB[el.dataset.i];
-    ouvrirLightbox(imgOu(t.image, t.theme || nomPays(t.pays)), null, `${esc(t.theme || nomPays(t.pays))}<small>${esc(nomPays(t.pays))}${t.annee ? ' · ' + esc(t.annee) : ''}</small>`);
+    const i = +el.dataset.i, t = TIMB[i];
+    const img = t.image ? `<img src="${esc(t.image)}" alt="" class="lb-stamp">` : placeholder(t.theme || nomPays(t.pays));
+    ouvrirLightbox(img, null, `${numero(i)} — ${esc(t.theme || nomPays(t.pays))}<small>${esc(t.categorie || '')} · ${esc(nomPays(t.pays))}${t.valeur ? ' · ' + esc(t.valeur) : ''}${t.annee ? ' · ' + esc(t.annee) : ''}</small>`);
   });
 }
 $('#stamp-country')?.addEventListener('change', renderTimbres);

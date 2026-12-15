@@ -31,18 +31,20 @@ const CONFIG = {
    ===================================================================== */
 const CARTES = [
   /* ---------- reçues ---------- */
-  { type: "recue", id: "DE-nouvelle-2026-12-14", membre: "", pays: "DE", envoyeLe: "", recuLe: "2026-12-14", recto: "images/postcrossing/recues/DE-nouvelle-2026-12-14.jpg", verso: "", message: "", aPropos: "" },  // ← mets le vrai n° de carte et le pseudo
-  { type: "recue", id: "DE-17386440", membre: "Griseknoen",           pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/DE-17386440.jpg", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "DE-17386320", membre: "4Angelika",            pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/DE-17386320.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "DE-17386319", membre: "", pays: "DE", envoyeLe: "2026-12-08", recuLe: "2026-12-14", recto: "images/postcrossing/recues/DE-17386319.jpg", verso: "images/postcrossing/recues/DE-17386319-verso.jpg", message: "Margot, d'une ville moyenne, vit avec son chien (-2°C). Joyeux Noël et meilleurs vœux pour 2027 !", aPropos: "" },
+  { type: "recue", id: "AU-1118064", membre: "", pays: "AU", envoyeLe: "2026-11-24", recuLe: "2026-12-15", recto: "images/postcrossing/recues/AU-1118064.jpg", verso: "images/postcrossing/recues/AU-1118064-verso.jpg", message: "La famille Klemm, de Berri en Australie-Méridionale, au bord du fleuve Murray (25°C, printemps ensoleillé). Ils ont découvert Postcrossing grâce à un groupe de loisirs créatifs.", aPropos: "" },  // ← date de réception à vérifier
+  { type: "recue", id: "AT-917916", membre: "", pays: "AT", envoyeLe: "", recuLe: "2026-12-15", recto: "images/postcrossing/recues/AT-917916.jpg", verso: "images/postcrossing/recues/AT-917916-verso.jpg", message: "Erika : Merry Christmas and a Happy New Year !", aPropos: "" },  // ← date de réception à vérifier
+  { type: "recue", id: "DE-17386440", membre: "Griseknoen",           pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/DE-17386440.jpg", verso: "images/postcrossing/recues/DE-17386440-verso.jpg", message: "Susanne, de Halle, en Allemagne centrale (0°C). Elle a une boîte pleine de cartes et aimerait se mettre au scrapbooking.", aPropos: "" },
+  { type: "recue", id: "DE-17386320", membre: "4Angelika",            pays: "DE", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/DE-17386320.jpg", verso: "images/postcrossing/recues/DE-17386320-verso.jpg", message: "Une carte couverte de stickers de Noël, avec ses vœux pour les fêtes et les marchés de Noël.", aPropos: "" },
   { type: "recue", id: "CH-919226",   membre: "Nathalie28",           pays: "CH", envoyeLe: "2026-12-07", recuLe: "2026-12-11", recto: "images/postcrossing/recues/CH-919226.jpg", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "NL-6403546",  membre: "daydreams",            pays: "NL", envoyeLe: "2026-11-23", recuLe: "2026-11-29", recto: "images/postcrossing/recues/NL-6403546.jpg", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "NL-6403547",  membre: "Lars_Lawadupe",        pays: "NL", envoyeLe: "2026-11-23", recuLe: "2026-11-29", recto: "images/postcrossing/recues/NL-6403547.jpg", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "US-12944169", membre: "Trata",                pays: "US", envoyeLe: "2026-10-27", recuLe: "2026-11-26", recto: "images/postcrossing/recues/US-12944169.jpg", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "CA-1736921",  membre: "Princessa_iz_multika", pays: "CA", envoyeLe: "2026-10-27", recuLe: "2026-11-17", recto: "images/postcrossing/recues/CA-1736921.jpg", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "TW-4091920",  membre: "yaoling",              pays: "TW", envoyeLe: "2026-10-27", recuLe: "2026-11-11", recto: "images/postcrossing/recues/TW-4091920.jpg", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "DE-17237654", membre: "hepman",               pays: "DE", envoyeLe: "2026-10-27", recuLe: "2026-11-02", recto: "images/postcrossing/recues/DE-17237654.jpg", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "CH-901945",   membre: "Kreativhaexli",        pays: "CH", envoyeLe: "2026-10-01", recuLe: "2026-10-10", recto: "images/postcrossing/recues/CH-901945.jpg", verso: "", message: "", aPropos: "" },
-  { type: "recue", id: "DE-17112356", membre: "Husi",                 pays: "DE", envoyeLe: "2026-09-25", recuLe: "2026-10-02", recto: "images/postcrossing/recues/DE-17112356.jpg", verso: "", message: "", aPropos: "" },
+  { type: "recue", id: "NL-6403546",  membre: "daydreams",            pays: "NL", envoyeLe: "2026-11-23", recuLe: "2026-11-29", recto: "images/postcrossing/recues/NL-6403546.jpg", verso: "images/postcrossing/recues/NL-6403546-verso.jpg", message: "Ellen, des Pays-Bas. Son passe-temps préféré : la lecture. Happy Postcrossing !", aPropos: "" },
+  { type: "recue", id: "NL-6403547",  membre: "Lars_Lawadupe",        pays: "NL", envoyeLe: "2026-11-23", recuLe: "2026-11-29", recto: "images/postcrossing/recues/NL-6403547.jpg", verso: "images/postcrossing/recues/NL-6403547-verso.jpg", message: "Bonjour de Zwolle (6°C). Il est venu en France en 1988, à 21 ans : il aime la langue, mais la trouve difficile à parler.", aPropos: "" },
+  { type: "recue", id: "US-12944169", membre: "Trata",                pays: "US", envoyeLe: "2026-10-27", recuLe: "2026-11-26", recto: "images/postcrossing/recues/US-12944169.jpg", verso: "images/postcrossing/recues/US-12944169-verso.jpg", message: "Lys, du New Hampshire, vit avec son caniche noir et son chat tigré. Les lacs de la carte sont les plus proches de chez elle ; elle fait des albums inspirés des vieilles cartes postales.", aPropos: "" },
+  { type: "recue", id: "CA-1736921",  membre: "Princessa_iz_multika", pays: "CA", envoyeLe: "2026-10-27", recuLe: "2026-11-17", recto: "images/postcrossing/recues/CA-1736921.jpg", verso: "images/postcrossing/recues/CA-1736921-verso.jpg", message: "Bonjour du Canada ! Elle espère que la carte t'apportera un petit moment de joie.", aPropos: "" },
+  { type: "recue", id: "TW-4091920",  membre: "yaoling",              pays: "TW", envoyeLe: "2026-10-27", recuLe: "2026-11-11", recto: "images/postcrossing/recues/TW-4091920.jpg", verso: "images/postcrossing/recues/TW-4091920-verso.jpg", message: "Bonjour de Taïwan ! La carte montre Keelung, une jolie ville portuaire du nord de l'île, et son phare.", aPropos: "" },
+  { type: "recue", id: "DE-17237654", membre: "hepman",               pays: "DE", envoyeLe: "2026-10-27", recuLe: "2026-11-02", recto: "images/postcrossing/recues/DE-17237654.jpg", verso: "images/postcrossing/recues/DE-17237654-verso.jpg", message: "Lothar, de Wuppertal (360 000 habitants) : une ville verte entourée de barrages, connue pour son train suspendu.", aPropos: "" },
+  { type: "recue", id: "CH-901945",   membre: "Kreativhaexli",        pays: "CH", envoyeLe: "2026-10-01", recuLe: "2026-10-10", recto: "images/postcrossing/recues/CH-901945.jpg", verso: "images/postcrossing/recues/CH-901945-verso.jpg", message: "Pour la Journée mondiale de la carte postale ! Elle vit en famille à Oberhofen, un village au bord du lac de Thoune, avec un vieux château et une vue sur le lac et les montagnes.", aPropos: "" },
+  { type: "recue", id: "DE-17112356", membre: "Husi",                 pays: "DE", envoyeLe: "2026-09-25", recuLe: "2026-10-02", recto: "images/postcrossing/recues/DE-17112356.jpg", verso: "images/postcrossing/recues/DE-17112356-verso.jpg", message: "Torsten, 61 ans, d'une petite ville de 5 000 habitants. Il adore la musique et les concerts — il est allé voir Lara Fabian à Strasbourg.", aPropos: "" },
   { type: "recue", id: "US-12780351", membre: "AuroraNCSharkTooth",   pays: "US", envoyeLe: "2026-09-01", recuLe: "2026-09-11", recto: "images/postcrossing/recues/US-12780351.jpg", verso: "", message: "", aPropos: "" },
 
   /* ---------- envoyées ---------- */
@@ -78,13 +80,23 @@ const ECHANGES = [
 
 /* =====================================================================
    TIMBRES  — ta collection
-   pays : code à 2 lettres · annee : facultatif · theme : ce que montre le timbre
-   image : photo dans images/timbres/  (ex : "images/timbres/japon-fleurs.jpg")
+   categorie : "Fleurs", "Animaux", "Paysages", "Noël"… (les timbres sont rangés par catégorie)
+   pays : code à 2 lettres · valeur / annee : facultatifs · theme : ce que montre le timbre
+   image : photo dans images/timbres/
+   Le numéro (N° 001, 002…) est donné tout seul, dans l'ordre de la liste.
    Ajoute une ligne par timbre :
-   { pays: "JP", annee: 2024, theme: "Fleurs de cerisier", image: "images/timbres/japon-fleurs.jpg" },
+   { categorie: "Fleurs", pays: "JP", valeur: "84", theme: "Cerisier", image: "images/timbres/jp-cerisier.png" },
    ===================================================================== */
 const TIMBRES = [
-];
+  /* ---------- Fleurs ---------- */
+  { categorie: "Fleurs", pays: "DE", valeur: "10",  theme: "Tulipe (Tulpe)",                       image: "images/timbres/de-tulpe.png" },
+  { categorie: "Fleurs", pays: "DE", valeur: "20",  theme: "Œillet d'Inde (Tagetes)",              image: "images/timbres/de-tagetes.png" },
+  { categorie: "Fleurs", pays: "DE", valeur: "25",  theme: "Œillet des jardins (Gartennelke)",     image: "images/timbres/de-gartennelke.png" },
+  { categorie: "Fleurs", pays: "DE", valeur: "90",  theme: "Narcisse (Narzisse)",                  image: "images/timbres/de-narzisse.png" },
+  { categorie: "Fleurs", pays: "DE", valeur: "100", theme: "Cœur-de-Marie (Tränendes Herz)",       image: "images/timbres/de-traenendes-herz.png" },
+  { categorie: "Fleurs", pays: "DE", valeur: "145", theme: "Iris (Schwertlilie)",                  image: "images/timbres/de-schwertlilie.png" },
+  { categorie: "Fleurs", pays: "BE", valeur: "9 F", annee: 1980, theme: "Floralies gantoises — corbeille de fleurs", image: "images/timbres/be-floralies-gantoises.png" }
+]
 
 /* ----------------------  AQUARELLES  ---------------------- */
 const AQUARELLES = [
