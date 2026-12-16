@@ -83,19 +83,56 @@ const ECHANGES = [
    categorie : "Fleurs", "Animaux", "Paysages", "Noël"… (les timbres sont rangés par catégorie)
    pays : code à 2 lettres · valeur / annee : facultatifs · theme : ce que montre le timbre
    image : photo dans images/timbres/
+   ajoute : date où tu l'ajoutes (pour la rubrique « Derniers ajouts » de l'accueil)
    Le numéro (N° 001, 002…) est donné tout seul, dans l'ordre de la liste.
    Ajoute une ligne par timbre :
-   { categorie: "Fleurs", pays: "JP", valeur: "84", theme: "Cerisier", image: "images/timbres/jp-cerisier.png" },
+   { categorie: "Fleurs", pays: "JP", valeur: "84", theme: "Cerisier", ajoute: "2026-12-20", image: "images/timbres/jp-cerisier.webp" },
    ===================================================================== */
 const TIMBRES = [
   /* ---------- Fleurs ---------- */
-  { categorie: "Fleurs", pays: "DE", valeur: "10",  theme: "Tulipe (Tulpe)",                       image: "images/timbres/de-tulpe.png" },
-  { categorie: "Fleurs", pays: "DE", valeur: "20",  theme: "Œillet d'Inde (Tagetes)",              image: "images/timbres/de-tagetes.png" },
-  { categorie: "Fleurs", pays: "DE", valeur: "25",  theme: "Œillet des jardins (Gartennelke)",     image: "images/timbres/de-gartennelke.png" },
-  { categorie: "Fleurs", pays: "DE", valeur: "90",  theme: "Narcisse (Narzisse)",                  image: "images/timbres/de-narzisse.png" },
-  { categorie: "Fleurs", pays: "DE", valeur: "100", theme: "Cœur-de-Marie (Tränendes Herz)",       image: "images/timbres/de-traenendes-herz.png" },
-  { categorie: "Fleurs", pays: "DE", valeur: "145", theme: "Iris (Schwertlilie)",                  image: "images/timbres/de-schwertlilie.png" },
-  { categorie: "Fleurs", pays: "BE", valeur: "9 F", annee: 1980, theme: "Floralies gantoises — corbeille de fleurs", image: "images/timbres/be-floralies-gantoises.png" }
+  { categorie: "Fleurs", pays: "DE", valeur: "10",  theme: "Tulipe (Tulpe)",                       ajoute: "2026-12-15", image: "images/timbres/de-tulpe.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "20",  theme: "Œillet d'Inde (Tagetes)",              ajoute: "2026-12-15", image: "images/timbres/de-tagetes.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "25",  theme: "Œillet des jardins (Gartennelke)",     ajoute: "2026-12-15", image: "images/timbres/de-gartennelke.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "90",  theme: "Narcisse (Narzisse)",                  ajoute: "2026-12-15", image: "images/timbres/de-narzisse.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "100", theme: "Cœur-de-Marie (Tränendes Herz)",       ajoute: "2026-12-15", image: "images/timbres/de-traenendes-herz.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "145", theme: "Iris (Schwertlilie)",                  ajoute: "2026-12-15", image: "images/timbres/de-schwertlilie.webp" },
+  { categorie: "Fleurs", pays: "BE", valeur: "9 F", annee: 1980, theme: "Floralies gantoises — corbeille de fleurs", ajoute: "2026-12-15", image: "images/timbres/be-floralies-gantoises.webp" },
+  { categorie: "Fleurs", pays: "AT", valeur: "100", annee: 2007, theme: "Violette (Veilchen)", ajoute: "2026-12-16", image: "images/timbres/at-veilchen.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "45", theme: "Muguet (Maiglöckchen)", ajoute: "2026-12-16", image: "images/timbres/de-maigloeckchen.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "50", theme: "Aster", ajoute: "2026-12-16", image: "images/timbres/de-aster.webp" },
+  { categorie: "Fleurs", pays: "FR", valeur: "0,37 €", annee: 2008, theme: "Ancolie (Aquilegia)", ajoute: "2026-12-16", image: "images/timbres/fr-ancolie.webp" },
+  { categorie: "Fleurs", pays: "FR", valeur: "0,20", theme: "Rose", ajoute: "2026-12-16", image: "images/timbres/fr-rose.webp" },
+  { categorie: "Fleurs", pays: "FR", valeur: "Lettre prioritaire 20 g", theme: "Marguerite / Attirance", ajoute: "2026-12-16", image: "images/timbres/fr-marguerite.webp" },
+  { categorie: "Fleurs", pays: "FR", valeur: "Lettre prioritaire 20 g", theme: "Coquelicot / Joie", ajoute: "2026-12-16", image: "images/timbres/fr-coquelicot.webp" },
+  { categorie: "Fleurs", pays: "FR", valeur: "Lettre prioritaire 20 g", theme: "Muguet / Bonheur", ajoute: "2026-12-16", image: "images/timbres/fr-muguet.webp" },
+  { categorie: "Fleurs", pays: "FR", valeur: "35 g", annee: 2011, theme: "Tulipe (Tulipa sp.)", ajoute: "2026-12-16", image: "images/timbres/fr-tulipe.webp" },
+
+  /* ---------- Cœurs ---------- */
+  { categorie: "Cœurs", pays: "FR", valeur: "0,82 €", theme: "Cœur Cacharel — l'oiseau", ajoute: "2026-12-16", image: "images/timbres/fr-coeur-cacharel-oiseau.webp" },
+  { categorie: "Cœurs", pays: "FR", valeur: "0,53 €", theme: "Cœur Cacharel — les pois", ajoute: "2026-12-16", image: "images/timbres/fr-coeur-cacharel-pois.webp" },
+  { categorie: "Cœurs", pays: "FR", valeur: "0,46 €", theme: "Cœur en pétales", ajoute: "2026-12-16", image: "images/timbres/fr-coeur-petales.webp" },
+  { categorie: "Cœurs", pays: "FR", valeur: "3,00 F · 0,46 €", theme: "Cœur Christian Lacroix", ajoute: "2026-12-16", image: "images/timbres/fr-coeur-lacroix.webp" },
+  { categorie: "Cœurs", pays: "FR", valeur: "3,00", theme: "Cœur rose", ajoute: "2026-12-16", image: "images/timbres/fr-coeur-rose.webp" },
+
+  /* ---------- Monuments ---------- */
+  { categorie: "Monuments", pays: "DE", valeur: "510", theme: "Holstentor, Lübeck", ajoute: "2026-12-16", image: "images/timbres/de-holstentor.webp" },
+  { categorie: "Monuments", pays: "DE", valeur: "450", theme: "Neues Tor, Neubrandenburg", ajoute: "2026-12-16", image: "images/timbres/de-neues-tor.webp" },
+  { categorie: "Monuments", pays: "DE", valeur: "110 · 0,56 €", theme: "Steinerne Brücke, Ratisbonne", ajoute: "2026-12-16", image: "images/timbres/de-steinerne-bruecke.webp" },
+  { categorie: "Monuments", pays: "DE", valeur: "400", theme: "Opéra Semper, Dresde", ajoute: "2026-12-16", image: "images/timbres/de-staatsoper-dresden.webp" },
+  { categorie: "Monuments", pays: "DE", valeur: "300", theme: "Château de Hambach", ajoute: "2026-12-16", image: "images/timbres/de-hambacher-schloss.webp" },
+  { categorie: "Monuments", pays: "FR", valeur: "0,53 €", annee: 2005, theme: "Philharmonie de Berlin", ajoute: "2026-12-16", image: "images/timbres/fr-philharmonie.webp" },
+  { categorie: "Monuments", pays: "FR", valeur: "0,53 €", annee: 2005, theme: "Église du Souvenir, Berlin", ajoute: "2026-12-16", image: "images/timbres/fr-eglise-souvenir.webp" },
+
+  /* ---------- Marianne ---------- */
+  { categorie: "Marianne", pays: "FR", valeur: "0,25", theme: "Marianne à la nef", ajoute: "2026-12-16", image: "images/timbres/fr-marianne-nef.webp" },
+  { categorie: "Marianne", pays: "FR", valeur: "0,25", theme: "Marianne de Decaris", ajoute: "2026-12-16", image: "images/timbres/fr-marianne-decaris.webp" },
+
+  /* ---------- Sport ---------- */
+  { categorie: "Sport", pays: "FR", valeur: "3,00 F · 0,46 €", annee: 2000, theme: "Marcel Cerdan, 1948", ajoute: "2026-12-16", image: "images/timbres/fr-marcel-cerdan.webp" },
+  { categorie: "Sport", pays: "FR", valeur: "3,00 F · 0,46 €", annee: 2000, theme: "Carl Lewis, 1984", ajoute: "2026-12-16", image: "images/timbres/fr-carl-lewis.webp" },
+
+  /* ---------- Patrimoine ---------- */
+  { categorie: "Patrimoine", pays: "FR", valeur: "0,56 €", annee: 2009, theme: "Poupée en porcelaine", ajoute: "2026-12-16", image: "images/timbres/fr-poupee-porcelaine.webp" }
 ]
 
 /* ----------------------  AQUARELLES  ---------------------- */

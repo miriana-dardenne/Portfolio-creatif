@@ -816,3 +816,15 @@ a{color:inherit}
 .lb-face img.lb-stamp{background:transparent}
 .lb-face:has(img.lb-stamp){background:transparent;padding:0;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
 .lightbox{background:#260a0e!important}
+
+/* ================= DERNIERS AJOUTS ================= */
+.big-numbers{padding-top:4rem;padding-bottom:1rem}
+.latest{padding-top:3rem}
+.latest-head{margin-bottom:2.5rem}
+.script-title.small{font-size:clamp(2.8rem,6vw,4.2rem);margin:0}
+.tiles{row-gap:2.6rem}
+.tile-kind{display:block;margin-top:1rem;font-size:.64rem!important;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--pink)!important}
+.tile b{margin-top:.2rem}
+.tile.is-stamp .tile-card img{background:none;border:0;padding:0;box-shadow:none;filter:drop-shadow(0 8px 12px rgba(62,9,17,.3))}
+.tile.is-stamp .tile-card{inset:16%}
+.tile:nth-child(even) .tile-bg{background-color:#d3b2ad}

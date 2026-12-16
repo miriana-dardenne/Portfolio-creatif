@@ -281,13 +281,33 @@ function renderCollage() {
 
 function renderLatest() {
   const g = $('#latest-tiles'); if (!g) return;
-  const l = CARTES.filter(c => c.type === 'recue').map(fichePostcrossing)
-    .sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 4);
-  g.innerHTML = l.map((f, i) => `
-    <a class="tile" href="postcrossing-recues.html" style="animation-delay:${i * 80}ms">
-      <div class="tile-bg"><div class="tile-card">${imgOu(f.recto, f.titre)}</div></div>
-      <b>${esc(f.titre)}</b><span>${dateFr(f.date)}</span>
-    </a>`).join('');
+  const items = [];
+  CARTES.filter(c => c.recto).forEach(c => items.push({
+    d: c.type === 'recue' ? c.recuLe : c.envoyeLe, src: c.recto, kind: 'carte',
+    k: c.type === 'recue' ? 'Carte reçue' : 'Carte envoyée', t: nomPays(c.pays),
+    href: c.type === 'recue' ? 'postcrossing-recues.html' : 'postcrossing-envoyees.html' }));
+  ECH.filter(e => e.recto).forEach(e => items.push({
+    d: e.date, src: e.recto, kind: 'carte', k: 'Échange direct', t: e.personne,
+    href: e.type === 'recue' ? 'echange-recues.html' : 'echange-envoyees.html' }));
+  TIMB.filter(t => t.image && t.ajoute).forEach(t => items.push({
+    d: t.ajoute, src: t.image, kind: 'timbre', k: `Timbre ${numero(TIMB.indexOf(t))}`, t: t.theme || nomPays(t.pays),
+    href: 'timbres.html' }));
+  AQUARELLES.filter(x => x.image).forEach(x => items.push({
+    d: x.ajoute || x.date, src: x.image, kind: 'oeuvre', k: 'Aquarelle', t: x.titre, href: 'aquarelles.html' }));
+  SCRAPBOOKING.filter(x => x.image && x.ajoute).forEach(x => items.push({
+    d: x.ajoute, src: x.image, kind: 'oeuvre', k: 'Scrapbooking', t: x.titre, href: 'scrapbooking.html' }));
+
+  // au plus 4 éléments du même genre, pour garder un joli mélange
+  const parGenre = {};
+  const l = items.sort((a, b) => (b.d || '').localeCompare(a.d || ''))
+    .filter(it => (parGenre[it.k.split(' ')[0]] = (parGenre[it.k.split(' ')[0]] || 0) + 1) <= 4)
+    .slice(0, 8);
+  g.innerHTML = l.map((it, i) => `
+    <a class="tile ${it.kind === 'timbre' ? 'is-stamp' : ''}" href="${it.href}" style="animation-delay:${i * 70}ms">
+      <div class="tile-bg"><div class="tile-card"><img src="${esc(it.src)}" alt="${esc(it.t)}" loading="lazy"></div></div>
+      <span class="tile-kind">${esc(it.k)}</span>
+      <b>${esc(it.t)}</b><span>${dateFr(it.d)}</span>
+    </a>`).join('') || '<p class="empty">Rien de nouveau pour l\'instant.</p>';
 }
 
 /* ================= TIMBRES (rangés par catégorie, numérotés) ================= */
