@@ -31,19 +31,52 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="two-col">
-        <div class="prose">
-          <p class="dropcap">Le principe est simple&nbsp;: j’envoie une carte postale à un·e inconnu·e, quelque part dans le monde,
-          et quelqu’un d’autre m’en envoie une en retour. Chaque carte porte un numéro unique et une histoire —
-          un paysage, quelques mots, un timbre choisi avec soin.</p>
-        </div>
-        <dl class="stat-list">
-          <div><dt>Reçues</dt><dd data-stat="recues">0</dd></div>
-          <div><dt>Envoyées</dt><dd data-stat="envoyees">0</dd></div>
-          <div><dt>Pays</dt><dd data-stat="paysCartes">0</dd></div>
-        </dl>
+
+    <section class="section explorer" id="explorer" data-tab="tout">
+      <div class="ex-tabs" role="tablist">
+        <button data-tab="tout">Toutes les cartes</button>
+        <button data-tab="recue">Cartes reçues</button>
+        <button data-tab="envoyee">Cartes envoyées</button>
       </div>
+      <dl class="ex-stats">
+        <div><dd id="ex-n-cartes">0</dd><dt>Cartes</dt></div>
+        <div><dd id="ex-n-pays">0</dd><dt>Pays</dt></div>
+        <div><dd id="ex-n-regions">0</dd><dt>Régions</dt></div>
+      </dl>
+      <nav class="ex-crumbs" id="ex-crumbs"></nav>
+      <div class="ex-map-zone">
+        <div id="ex-world"></div>
+        <div class="region-zone" id="region-zone" hidden></div>
+      </div>
+      <p class="map-caption" id="ex-caption">Survolez un pays pour voir le nombre de cartes · cliquez pour l’explorer</p>
+      <div class="legend ex-legend">
+        <span><i class="lg-recu"></i>Reçu</span><span><i class="lg-envoye"></i>Envoyé</span><span><i class="lg-deux"></i>Les deux</span>
+      </div>
+
+      <div class="toolbar ex-toolbar">
+        <input type="search" id="ex-search" placeholder="Rechercher un pays, une personne, un numéro, un thème…">
+        <select id="ex-sort">
+          <option value="recent">Plus récentes</option><option value="ancien">Plus anciennes</option>
+          <option value="pays">Par pays</option><option value="theme">Par thème</option>
+        </select>
+        <div class="view-toggle" role="tablist">
+          <button data-view="images" class="active">Images</button>
+          <button data-view="liste">Liste</button>
+        </div>
+        <span class="count" id="ex-count"></span>
+      </div>
+      <div id="ex-results"></div>
+    </section>
+
+    <section class="section recap">
+      <div class="section-head split">
+        <p class="kicker">Récapitulatif</p>
+        <h2>Pays par pays</h2>
+      </div>
+      <div id="recap-table"></div>
+    </section>
+
+    <section class="section">
       <div class="profil" id="profil">
         <div class="profil-card">
           <div class="profil-stamp"><div class="paint p-rose"></div><span>M</span></div>
@@ -144,43 +177,6 @@
           <p class="profil-sign">Happy Postcrossing&nbsp;!</p>
         </div>
       </div>
-      <div class="feature-grid">
-        <a class="feature tone-rose" href="postcrossing-recues.html">
-          <div class="paint"></div>
-          <span class="n">I.</span><b>Cartes reçues</b><em><span data-stat="recues">0</span> cartes venues du monde entier</em><i>Ouvrir la boîte →</i>
-        </a>
-        <a class="feature tone-blue" href="postcrossing-envoyees.html">
-          <div class="paint"></div>
-          <span class="n">II.</span><b>Cartes envoyées</b><em><span data-stat="envoyees">0</span> cartes parties en voyage</em><i>Voir les envois →</i>
-        </a>
-        <a class="feature tone-sage" href="#carte">
-          <div class="paint"></div>
-          <span class="n">III.</span><b>La carte du monde</b><em>chaque pays, colorié à l’arrivée</em><i>Explorer →</i>
-        </a>
-      </div>
-    </section>
-
-    <section class="section" id="carte">
-      <div class="section-head split">
-        <p class="kicker">Atlas</p>
-        <h2>La carte du monde</h2>
-      </div>
-      <div class="map-wrap">
-        <div class="map-toolbar">
-          <div class="seg" id="map-filter">
-            <button class="active" data-src="tout">Tout</button>
-            <button data-src="postcrossing">Postcrossing</button>
-            <button data-src="echange">Échange direct</button>
-          </div>
-          <div class="legend">
-            <span><i class="lg-recu"></i>Reçu</span>
-            <span><i class="lg-envoye"></i>Envoyé</span>
-            <span><i class="lg-deux"></i>Les deux</span>
-          </div>
-        </div>
-        <div id="world-map"></div>
-        <p class="map-caption" id="map-caption">Survolez un pays pour voir les cartes échangées</p>
-      </div>
     </section>
   </main>
   <footer id="site-footer"></footer>
@@ -202,7 +198,9 @@
 
   <script src="lib/jsvectormap.min.js"></script>
   <script src="lib/world.js"></script>
+  <script src="lib/regions.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/explorer.js"></script>
 </body>
 </html>

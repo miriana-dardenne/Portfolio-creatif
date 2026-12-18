@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Caveat:wght@500&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lib/jsvectormap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="postcrossing-recues">
@@ -24,24 +25,54 @@
       <div class="wash w1"></div><div class="wash w2"></div>
       <div class="page-hero-inner">
         <nav class="crumbs"><a href="index.html">Accueil</a> <span>/</span> <a href="postcrossing.html">Postcrossing</a> <span>/</span> Cartes reçues</nav>
-        <p class="kicker">N° 01.I</p>
+        <p class="kicker">N° </p>
         <h1>Cartes reçues</h1>
         <p class="lede">Tout ce qui est arrivé dans ma boîte aux lettres via Postcrossing.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="toolbar">
-        <input type="search" id="search" placeholder="Rechercher un pays, un nom, un numéro…">
-        <select id="sort"><option value="recent">Plus récentes</option><option value="ancien">Plus anciennes</option><option value="pays">Par pays</option></select>
-        <span class="count" id="count"></span>
+    <section class="section explorer" id="explorer" data-tab="recue">
+      <div class="ex-tabs" role="tablist">
+        <button data-tab="tout">Toutes les cartes</button>
+        <button data-tab="recue">Cartes reçues</button>
+        <button data-tab="envoyee">Cartes envoyées</button>
       </div>
-      <p class="hint">Cliquez sur une carte pour la voir en grand et découvrir la personne.</p>
-      <div class="cards-grid" id="cards-grid" data-source="postcrossing" data-type="recue"></div>
-      <div class="page-switch">
-        <a class="link-arrow back" href="postcrossing.html">← Postcrossing</a>
-        <a class="link-arrow" href="postcrossing-envoyees.html">Cartes envoyées →</a>
+      <dl class="ex-stats">
+        <div><dd id="ex-n-cartes">0</dd><dt>Cartes</dt></div>
+        <div><dd id="ex-n-pays">0</dd><dt>Pays</dt></div>
+        <div><dd id="ex-n-regions">0</dd><dt>Régions</dt></div>
+      </dl>
+      <nav class="ex-crumbs" id="ex-crumbs"></nav>
+      <div class="ex-map-zone">
+        <div id="ex-world"></div>
+        <div class="region-zone" id="region-zone" hidden></div>
       </div>
+      <p class="map-caption" id="ex-caption">Survolez un pays pour voir le nombre de cartes · cliquez pour l’explorer</p>
+      <div class="legend ex-legend">
+        <span><i class="lg-recu"></i>Reçu</span><span><i class="lg-envoye"></i>Envoyé</span><span><i class="lg-deux"></i>Les deux</span>
+      </div>
+
+      <div class="toolbar ex-toolbar">
+        <input type="search" id="ex-search" placeholder="Rechercher un pays, une personne, un numéro, un thème…">
+        <select id="ex-sort">
+          <option value="recent">Plus récentes</option><option value="ancien">Plus anciennes</option>
+          <option value="pays">Par pays</option><option value="theme">Par thème</option>
+        </select>
+        <div class="view-toggle" role="tablist">
+          <button data-view="images" class="active">Images</button>
+          <button data-view="liste">Liste</button>
+        </div>
+        <span class="count" id="ex-count"></span>
+      </div>
+      <div id="ex-results"></div>
+    </section>
+
+    <section class="section recap">
+      <div class="section-head split">
+        <p class="kicker">Récapitulatif</p>
+        <h2>Pays par pays</h2>
+      </div>
+      <div id="recap-table"></div>
     </section>
   </main>
   <footer id="site-footer"></footer>
@@ -61,7 +92,11 @@
     </div>
   </div>
 
+  <script src="lib/jsvectormap.min.js"></script>
+  <script src="lib/world.js"></script>
+  <script src="lib/regions.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/explorer.js"></script>
 </body>
 </html>
