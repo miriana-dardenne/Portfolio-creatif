@@ -187,7 +187,7 @@ const TIMBRES = [
   { categorie: "Fleurs", pays: "NO", valeur: "3,80", annee: 1998, theme: "Pensée sauvage", ajoute: "2026-12-26", image: "images/timbres/no-pensee.webp" },
   { categorie: "Fleurs", pays: "NO", valeur: "4,00", annee: 1999, theme: "Anémone des bois", ajoute: "2026-12-26", image: "images/timbres/no-anemone.webp" },
   { categorie: "Fleurs", pays: "US", valeur: "29", theme: "Tulipe", ajoute: "2026-12-26", image: "images/timbres/us-tulipe.webp" },
-  { categorie: "Fleurs", pays: "JP", valeur: "15", theme: "Marguerites", ajoute: "2026-12-26", image: "images/timbres/jp-marguerite.webp" },
+  { categorie: "Fleurs", pays: "JP", valeur: "15", theme: "Chrysanthèmes", ajoute: "2026-12-26", image: "images/timbres/jp-marguerite.webp" },
   { categorie: "Fleurs", pays: "TD", valeur: "15 F", theme: "Liseron d'eau (Ipomea aquatica)", ajoute: "2026-12-26", image: "images/timbres/td-ipomea.webp" }
 ]
 
