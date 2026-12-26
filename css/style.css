@@ -1234,3 +1234,13 @@ body[data-page="postcrossing"] .ourson{
 body[data-page="postcrossing"] .ourson:hover{transform:rotate(3deg) translateY(-4px)}
 @media (max-width:980px){body[data-page="postcrossing"] .ourson{display:none}}
 body[data-page="postcrossing"] .ourson{top:3.6rem;width:clamp(130px,14vw,200px)}
+
+/* intro avec l'ourson (page Postcrossing) */
+body[data-page="postcrossing"] .ourson{position:static;display:block;width:clamp(95px,10vw,140px);transform:rotate(-4deg);flex:none}
+.pc-intro{display:flex;align-items:center;gap:2rem;max-width:880px;margin:0 auto 2.8rem;padding:1.6rem 2rem;
+  background:#f6efe3;border:2px solid var(--wine);outline:1.5px dashed var(--wine);outline-offset:-8px;border-radius:16px}
+.pc-intro h2{font-family:var(--script);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);color:var(--wine);margin:0 0 .6rem;line-height:1.1}
+.pc-intro p{margin:0 0 .55rem;line-height:1.6;color:var(--char)}
+.pc-intro p:last-child{margin:0;font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--wine)}
+@media (max-width:980px){body[data-page="postcrossing"] .ourson{display:block}}
+@media (max-width:640px){.pc-intro{flex-direction:column;text-align:center;padding:1.4rem}}
