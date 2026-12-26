@@ -1249,3 +1249,14 @@ body[data-page="postcrossing"] .ourson{position:static;display:block;width:clamp
 body[data-page="postcrossing"] .ourson{width:clamp(200px,24vw,300px);filter:drop-shadow(0 14px 16px rgba(44,40,38,.3))}
 .pc-intro-text{max-width:520px}
 @media (max-width:640px){body[data-page="postcrossing"] .ourson{width:180px}}
+
+/* rubans à froufrous sur les côtés (pages Postcrossing) — continus sur toute la hauteur */
+body[data-page^="postcrossing"]{
+  background:
+    url("../images/deco/ruban-gauche.png") left top / 54px auto repeat-y,
+    url("../images/deco/ruban-droite.png") right top / 54px auto repeat-y,
+    var(--knit);
+}
+@media (max-width:700px){
+  body[data-page^="postcrossing"]{background-size:30px auto,30px auto,auto}
+}
