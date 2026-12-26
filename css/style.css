@@ -977,3 +977,95 @@ body[data-page="timbres"] .stamp .info b{color:var(--rosewood)}
 body[data-page="timbres"] .stamp .info span{color:var(--cocoa)}
 body[data-page="timbres"] .stamp-real{filter:drop-shadow(0 10px 12px rgba(74,42,34,.28))}
 .stamp-title img{display:block;margin:0 auto;width:min(820px,92vw)!important;max-width:none}
+
+/* =====================================================================
+   PAGES POSTCROSSING — thème « patchwork d'hiver »
+   (tartan bordeaux, léopard, torsade crème, velours olive, vernis)
+   ne s'applique qu'aux 3 pages Postcrossing
+   ===================================================================== */
+body[data-page^="postcrossing"]{
+  --wine:#6e1b25; --wine-2:#8d2a33; --moss:#4f4d24; --knit:#eadfcd; --char:#2c2826; --tan:#c9a27a;
+  background:var(--knit);
+}
+.pc-hero{
+  position:relative;text-align:center;padding:2.2rem 1rem 2.6rem;margin-top:10px;overflow:hidden;
+  /* tartan bordeaux */
+  background:
+    repeating-linear-gradient(90deg,rgba(44,40,38,.55) 0 6px,transparent 6px 44px,rgba(234,223,205,.35) 44px 46px,transparent 46px 88px),
+    repeating-linear-gradient(0deg,rgba(44,40,38,.55) 0 6px,transparent 6px 44px,rgba(234,223,205,.35) 44px 46px,transparent 46px 88px),
+    var(--wine);
+  border-bottom:0;
+}
+.pc-hero::after{ /* couture */
+  content:'';position:absolute;left:0;right:0;bottom:10px;border-top:2px dashed rgba(234,223,205,.7)
+}
+.pc-hero::before{content:'';position:absolute;left:0;right:0;top:10px;border-top:2px dashed rgba(234,223,205,.7)}
+.pc-hero .crumbs,.pc-hero .crumbs a{color:rgba(234,223,205,.85)}
+.pc-title{margin:0;line-height:0}
+.pc-title img{display:block;margin:0 auto;width:min(1050px,94vw);height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.pc-sub{
+  display:inline-block;margin:1.3rem 0 0;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  background:var(--knit);color:var(--wine);padding:.5rem 1.2rem;border-radius:999px;outline:1.5px dashed var(--wine);outline-offset:-5px;
+}
+.pc-lede{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.2vw,1.5rem);color:var(--knit);margin:.9rem 0 0}
+
+/* onglets : écussons cousus */
+body[data-page^="postcrossing"] .ex-tabs button{border:2px solid var(--wine);color:var(--wine);background:var(--knit);border-radius:12px;outline:1.5px dashed transparent;outline-offset:-6px}
+body[data-page^="postcrossing"] .ex-tabs button:hover{background:#f3eadc}
+body[data-page^="postcrossing"] .ex-tabs button.active{background:var(--wine);color:var(--knit);outline-color:rgba(234,223,205,.7)}
+body[data-page^="postcrossing"] .ex-stats{border-color:rgba(110,27,37,.3)}
+body[data-page^="postcrossing"] .ex-stats div{border-color:rgba(110,27,37,.3)}
+body[data-page^="postcrossing"] .ex-stats dd{color:var(--wine)}
+body[data-page^="postcrossing"] .ex-stats dt{color:var(--moss)}
+body[data-page^="postcrossing"] .ex-crumbs button.on{color:var(--wine);border-color:var(--wine)}
+
+/* carte : cadre en velours olive avec couture */
+body[data-page^="postcrossing"] .ex-map-zone{background:#f6efe3;border:10px solid var(--moss);outline:2px dashed rgba(234,223,205,.75);outline-offset:-6px;border-radius:14px}
+body[data-page^="postcrossing"]{--map-recu:#8d2a33;--map-envoye:#7c7a3e;--map-deux:#2c2826}
+body[data-page^="postcrossing"] .rz-side h3{color:var(--wine)}
+
+/* barre d'outils + bascule */
+body[data-page^="postcrossing"] .view-toggle{border-color:var(--wine)}
+body[data-page^="postcrossing"] .view-toggle button{color:var(--wine)}
+body[data-page^="postcrossing"] .view-toggle button.active{background:var(--wine);color:var(--knit)}
+
+/* cartes : étiquette léopard */
+body[data-page^="postcrossing"] .pcard .pic{border-radius:4px}
+body[data-page^="postcrossing"] .pcard .label{
+  display:inline-block;justify-self:start;color:var(--char);font-weight:700;padding:.22rem .6rem;border-radius:6px;
+  background:
+    radial-gradient(ellipse 4px 3px at 6px 6px,var(--char) 60%,transparent 65%),
+    radial-gradient(ellipse 3px 4px at 16px 12px,var(--char) 60%,transparent 65%),
+    radial-gradient(ellipse 4px 3px at 22px 4px,#8a5a34 60%,transparent 65%) ,var(--tan);
+  background-size:26px 16px;outline:1px dashed rgba(44,40,38,.5);outline-offset:-3px;text-shadow:0 0 3px var(--tan);
+}
+body[data-page^="postcrossing"] .pcard .country{color:var(--wine)}
+
+/* tableaux : en-tête tartan */
+body[data-page^="postcrossing"] .pc-table th{
+  background:repeating-linear-gradient(90deg,rgba(44,40,38,.45) 0 4px,transparent 4px 22px),var(--wine);
+}
+body[data-page^="postcrossing"] .pc-table th:hover{background:var(--char)}
+body[data-page^="postcrossing"] .pc-table td.n{color:var(--wine)}
+body[data-page^="postcrossing"] .recap-t tfoot td{background:var(--moss);color:var(--knit)}
+body[data-page^="postcrossing"] .tag.recue{background:var(--wine)}
+body[data-page^="postcrossing"] .tag.envoyee{background:var(--moss)}
+body[data-page^="postcrossing"] .section-head.split{border-bottom:2px dashed rgba(110,27,37,.35)}
+body[data-page^="postcrossing"] .section-head h2{color:var(--wine)}
+
+/* profil : carte en tricot torsadé */
+body[data-page^="postcrossing"] .profil{border-top:2px dashed rgba(110,27,37,.35)}
+body[data-page^="postcrossing"] .profil-card{background:#f6efe3;border:2px solid var(--wine);outline:1.5px dashed var(--wine);outline-offset:-8px}
+body[data-page^="postcrossing"] .profil-name{color:var(--wine)}
+body[data-page^="postcrossing"] .btn-solid{background:var(--wine)}
+body[data-page^="postcrossing"] .btn-solid:hover{background:var(--char)}
+body[data-page^="postcrossing"] .wish.yes{--tint:#e6e2c9;--tone:var(--moss)}
+body[data-page^="postcrossing"] .wish.no{--tint:#efd9d6;--tone:var(--wine)}
+body[data-page^="postcrossing"] .pcard .label{
+  position:relative;background:var(--knit);color:var(--wine);text-shadow:none;padding:.25rem .6rem .25rem 1.6rem;outline:1px dashed var(--wine);
+}
+body[data-page^="postcrossing"] .pcard .label::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:1.05rem;border-radius:6px 0 0 6px;
+  background:radial-gradient(ellipse 3px 2.5px at 4px 4px,var(--char) 60%,transparent 65%),radial-gradient(ellipse 2.5px 3px at 11px 10px,var(--char) 60%,transparent 65%),var(--tan);
+  background-size:14px 14px;
+}

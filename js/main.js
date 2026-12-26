@@ -62,7 +62,6 @@ function renderHeader() {
   const h = $('#site-header'); if (!h) return;
   h.className = 'nav';
   h.innerHTML = `
-    <div class="announce"><a href="postcrossing.html#profil">✉ Ouverte aux échanges directs — envoie-moi une carte&nbsp;!</a></div>
     <div class="nav-top">
       <a href="index.html" class="nav-logo">${logoHtml()}</a>
     </div>
