@@ -913,3 +913,67 @@ a{color:inherit}
   .rz-map svg{max-height:380px}
   .ex-stats dd{font-size:2.1rem}
 }
+
+/* =====================================================================
+   PAGE TIMBRES — thème « tissu cousu » (vichy rose, velours chocolat, nœuds)
+   ne s'applique qu'à la page timbres.html
+   ===================================================================== */
+body[data-page="timbres"]{
+  --cocoa:#4a2a22; --cocoa-2:#6b3b2e; --rosewood:#b8737a; --blushy:#e9c9c6; --creamy:#f6ece3;
+  background:
+    linear-gradient(90deg,rgba(184,115,122,.10) 50%,transparent 50%) 0 0/28px 28px,
+    linear-gradient(rgba(184,115,122,.10) 50%,transparent 50%) 0 0/28px 28px,
+    var(--creamy);
+}
+body[data-page="timbres"] main{background:transparent}
+.stamp-hero{
+  position:relative;text-align:center;padding:2.2rem 1rem 3rem;margin-top:10px;
+  background:radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 2.5px) 0 0/22px 22px,#f0dcd6;
+  border-bottom:3px dashed rgba(107,59,46,.35);
+}
+.stamp-hero .crumbs{margin-bottom:1.2rem}
+.stamp-title{margin:0;line-height:0}
+.stamp-title img{width:min(860px,92vw);height:auto;filter:drop-shadow(0 8px 10px rgba(74,42,34,.25));animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.stamp-lede{font-family:var(--hand);font-size:clamp(1.6rem,3vw,2.2rem);color:var(--cocoa-2);margin:1rem 0 0}
+.stitch-line{position:absolute;left:0;right:0;bottom:8px;height:0;border-top:2px dashed rgba(107,59,46,.45)}
+
+/* barre de filtre façon étiquette cousue */
+body[data-page="timbres"] .toolbar{
+  background:var(--creamy);border:2px dashed var(--rosewood);border-radius:14px;padding:.9rem 1.2rem;
+  box-shadow:0 6px 0 -2px rgba(184,115,122,.25);
+}
+body[data-page="timbres"] .toolbar select{border-bottom-color:var(--cocoa);color:var(--cocoa);font-weight:600}
+body[data-page="timbres"] .toolbar .count{color:var(--cocoa-2)}
+
+/* titres de catégorie : ruban de velours avec nœud */
+body[data-page="timbres"] .stamp-cat{margin-bottom:3rem}
+body[data-page="timbres"] .stamp-cat::before,body[data-page="timbres"] .stamp-cat::after{background:none;border-top:2px dashed rgba(107,59,46,.4);height:0}
+body[data-page="timbres"] .stamp-cat span{
+  position:relative;font-family:var(--hand);font-weight:500;font-size:clamp(2.2rem,4.5vw,3rem);color:var(--creamy);
+  background:var(--cocoa);padding:.25rem 1.6rem .35rem;border-radius:999px;
+  outline:2px dashed rgba(246,236,227,.55);outline-offset:-7px;box-shadow:0 6px 12px -6px rgba(74,42,34,.6);
+}
+body[data-page="timbres"] .stamp-cat span::before{ /* petit nœud */
+  content:'';position:absolute;left:50%;top:-16px;translate:-50% 0;width:46px;height:22px;
+  background:
+    radial-gradient(ellipse 11px 9px at 11px 11px,var(--rosewood) 98%,transparent) ,
+    radial-gradient(ellipse 11px 9px at 35px 11px,var(--rosewood) 98%,transparent),
+    radial-gradient(circle 5px at 23px 11px,#9c5a61 98%,transparent);
+}
+body[data-page="timbres"] .stamp-cat small{color:var(--cocoa-2);font-weight:600}
+body[data-page="timbres"] .stamp-group:nth-of-type(even) .stamp-cat span{background:var(--rosewood)}
+body[data-page="timbres"] .stamp-group:nth-of-type(even) .stamp-cat span::before{
+  background:radial-gradient(ellipse 11px 9px at 11px 11px,var(--cocoa-2) 98%,transparent),radial-gradient(ellipse 11px 9px at 35px 11px,var(--cocoa-2) 98%,transparent),radial-gradient(circle 5px at 23px 11px,var(--cocoa) 98%,transparent);
+}
+
+/* numéros : petite étiquette en tissu */
+body[data-page="timbres"] .stamp-num{
+  background:var(--blushy);color:var(--cocoa);border-radius:8px;padding:.32rem .75rem;
+  outline:1.5px dashed var(--cocoa-2);outline-offset:-4px;font-weight:700;
+}
+body[data-page="timbres"] .stamp:nth-child(3n+2) .stamp-num{background:var(--cocoa);color:var(--creamy);outline-color:rgba(246,236,227,.6)}
+body[data-page="timbres"] .stamp:nth-child(3n) .stamp-num{background:#e7d6c4}
+body[data-page="timbres"] .stamp .info b{color:var(--rosewood)}
+body[data-page="timbres"] .stamp .info span{color:var(--cocoa)}
+body[data-page="timbres"] .stamp-real{filter:drop-shadow(0 10px 12px rgba(74,42,34,.28))}
+.stamp-title img{display:block;margin:0 auto;width:min(820px,92vw)!important;max-width:none}
