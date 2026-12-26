@@ -1223,3 +1223,14 @@ section.ex-hero{
   background-size:200px 34px;
   border-top:2px solid #4a2814;
 }
+
+/* ourson à côté des onglets (page Postcrossing) */
+.explorer{position:relative}
+.ourson{display:none}
+body[data-page="postcrossing"] .ourson{
+  display:block;position:absolute;left:clamp(.5rem,4vw,4rem);top:1.2rem;width:clamp(120px,13vw,190px);height:auto;
+  filter:drop-shadow(0 12px 14px rgba(44,40,38,.3));transform:rotate(-4deg);transition:transform .4s;z-index:2;
+}
+body[data-page="postcrossing"] .ourson:hover{transform:rotate(3deg) translateY(-4px)}
+@media (max-width:980px){body[data-page="postcrossing"] .ourson{display:none}}
+body[data-page="postcrossing"] .ourson{top:3.6rem;width:clamp(130px,14vw,200px)}
