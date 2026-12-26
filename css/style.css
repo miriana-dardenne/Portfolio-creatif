@@ -1069,3 +1069,157 @@ body[data-page^="postcrossing"] .pcard .label::before{
   background:radial-gradient(ellipse 3px 2.5px at 4px 4px,var(--char) 60%,transparent 65%),radial-gradient(ellipse 2.5px 3px at 11px 10px,var(--char) 60%,transparent 65%),var(--tan);
   background-size:14px 14px;
 }
+
+/* =====================================================================
+   PAGES ÉCHANGE DIRECT — thème « cuir & tartan »
+   (tartan rouge et vert, cuir cognac, vernis noir, croco olive, vache)
+   ne s'applique qu'aux 3 pages Échange direct
+   ===================================================================== */
+body[data-page^="echange"]{
+  --red:#8a1f24; --red-2:#a8322f; --pine:#2f3d22; --cognac:#7a4220; --cognac-2:#9a5a30; --jet:#1d1a18; --croc:#5d6328; --cream:#efe6d6;
+  background:
+    radial-gradient(ellipse 34px 22px at 20% 30%,rgba(29,26,24,.06) 60%,transparent 62%),
+    radial-gradient(ellipse 22px 30px at 70% 75%,rgba(29,26,24,.05) 60%,transparent 62%),
+    var(--cream);
+  background-size:180px 160px,180px 160px,auto;
+}
+.ex-hero{
+  position:relative;text-align:center;padding:2.2rem 1rem 2.6rem;margin-top:10px;overflow:hidden;
+  /* tartan rouge, vert et crème */
+  background:
+    repeating-linear-gradient(90deg,rgba(47,61,34,.75) 0 14px,transparent 14px 30px,rgba(29,26,24,.5) 30px 34px,transparent 34px 60px,rgba(239,230,214,.45) 60px 62px,transparent 62px 96px),
+    repeating-linear-gradient(0deg,rgba(47,61,34,.75) 0 14px,transparent 14px 30px,rgba(29,26,24,.5) 30px 34px,transparent 34px 60px,rgba(239,230,214,.45) 60px 62px,transparent 62px 96px),
+    var(--red);
+}
+.ex-hero::before,.ex-hero::after{content:'';position:absolute;left:0;right:0;border-top:2px dashed rgba(239,230,214,.75)}
+.ex-hero::before{top:10px}.ex-hero::after{bottom:10px}
+.ex-hero .crumbs,.ex-hero .crumbs a{color:rgba(239,230,214,.9)}
+.ex-title{margin:0;line-height:0}
+.ex-title img{display:block;margin:0 auto;width:min(1080px,94vw);height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5));animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.ex-sub{
+  display:inline-block;margin:1.3rem 0 0;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  background:linear-gradient(180deg,var(--cognac-2),var(--cognac));color:var(--cream);padding:.5rem 1.2rem;border-radius:999px;
+  outline:1.5px dashed rgba(239,230,214,.8);outline-offset:-5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px -4px rgba(0,0,0,.6);
+}
+.ex-lede{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.2vw,1.5rem);color:var(--cream);margin:.9rem 0 0;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+/* textes */
+body[data-page^="echange"] .dropcap::first-letter{color:var(--red)}
+body[data-page^="echange"] .stat-list dd{color:var(--jet)}
+body[data-page^="echange"] .stat-list dt{color:var(--cognac)}
+
+/* blocs « Cartes reçues / envoyées » : étiquettes en cuir */
+body[data-page^="echange"] .feature{
+  background:linear-gradient(160deg,var(--cognac-2),var(--cognac));color:var(--cream);border-radius:16px;
+  outline:2px dashed rgba(239,230,214,.6);outline-offset:-10px;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 18px 30px -18px rgba(0,0,0,.6);
+}
+body[data-page^="echange"] .feature:nth-child(2){background:linear-gradient(160deg,#3a3532,var(--jet))}
+body[data-page^="echange"] .feature .paint{display:none}
+body[data-page^="echange"] .feature em{color:rgba(239,230,214,.8)}
+body[data-page^="echange"] .feature .n,body[data-page^="echange"] .feature i{color:#e9c89a}
+
+/* barre d'outils */
+body[data-page^="echange"] .toolbar{border-bottom:2px dashed rgba(122,66,32,.4)}
+body[data-page^="echange"] .toolbar input,body[data-page^="echange"] .toolbar select{border-bottom-color:var(--cognac)}
+body[data-page^="echange"] .hint{color:var(--cognac)}
+
+/* cartes : étiquette « vache » + nom en rouge */
+body[data-page^="echange"] .pcard .label{
+  position:relative;display:inline-block;justify-self:start;background:var(--cream);color:var(--jet);font-weight:700;
+  padding:.25rem .6rem .25rem 1.7rem;border-radius:6px;outline:1px dashed var(--jet);outline-offset:-3px;
+}
+body[data-page^="echange"] .pcard .label::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:1.1rem;border-radius:6px 0 0 6px;
+  background:radial-gradient(ellipse 4px 3px at 5px 5px,var(--jet) 70%,transparent 75%),radial-gradient(ellipse 3px 4px at 12px 12px,var(--jet) 70%,transparent 75%),#f6f1e8;
+  background-size:16px 16px;
+}
+body[data-page^="echange"] .pcard .country{color:var(--red)}
+body[data-page^="echange"] .pcard .pic{outline:3px solid var(--jet);outline-offset:-3px}
+body[data-page^="echange"] .page-switch{border-top:2px dashed rgba(122,66,32,.4)}
+
+/* visionneuse : accents chauds */
+body[data-page^="echange"] .lb-info .kicker,body[data-page^="echange"] .lb-info h4{color:#e9c89a}
+body[data-page^="echange"] .lb-info .lb-quote{border-color:#e9c89a}
+body[data-page^="echange"]{background:var(--cream)!important}
+
+/* ---- Échange direct : fond inspiré des lettres (cuir cognac, tricot, vache, croco) ---- */
+body[data-page^="echange"]{
+  /* tricot torsadé crème */
+  background:
+    repeating-linear-gradient(90deg,transparent 0 18px,rgba(122,66,32,.06) 18px 20px,transparent 20px 38px),
+    repeating-linear-gradient(60deg,transparent 0 9px,rgba(255,255,255,.35) 9px 11px,transparent 11px 20px),
+    repeating-linear-gradient(-60deg,transparent 0 9px,rgba(122,66,32,.05) 9px 11px,transparent 11px 20px),
+    #efe6d6 !important;
+}
+.ex-hero{
+  /* cuir cognac avec grain */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .03 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 30% 20%,rgba(255,220,170,.25),transparent 55%),
+    radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.35),transparent 60%),
+    linear-gradient(160deg,#9a5a30,#6e3a1c) !important;
+  padding-bottom:3.6rem;
+}
+.ex-hero::before,.ex-hero::after{border-top:2px dashed rgba(244,226,196,.8)}
+.ex-hero::before{top:12px}
+.ex-hero::after{bottom:34px}
+/* bande « vache » en bas du bandeau */
+.ex-hero .ex-lede{position:relative;z-index:1}
+.ex-hero{box-shadow:inset 0 -24px 0 0 #f6f1e8}
+.ex-hero > .crumbs{position:relative}
+.ex-hero::selection{background:none}
+.ex-hero + *{position:relative}
+.ex-hero{border-bottom:0}
+.ex-hero .cow{display:none}
+.ex-hero{
+  --spots:radial-gradient(ellipse 18px 9px at 20px 12px,#1d1a18 70%,transparent 74%),
+          radial-gradient(ellipse 10px 7px at 62px 6px,#1d1a18 70%,transparent 74%),
+          radial-gradient(ellipse 14px 8px at 96px 16px,#1d1a18 70%,transparent 74%);
+}
+.ex-hero > .ex-lede::after{
+  content:'';position:absolute;left:50%;translate:-50% 0;bottom:-3.2rem;width:100vw;height:24px;
+  background:var(--spots) 0 0/120px 24px repeat-x,#f6f1e8;
+}
+.ex-sub{background:linear-gradient(180deg,#2b2725,#121010) !important;outline-color:rgba(244,226,196,.7)!important}
+
+/* blocs : vernis croco olive et cuir noir */
+body[data-page^="echange"] .feature{
+  background:
+    repeating-linear-gradient(45deg,rgba(0,0,0,.13) 0 2px,transparent 2px 16px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.13) 0 2px,transparent 2px 16px),
+    linear-gradient(160deg,#79803a,#4c521f) !important;
+}
+body[data-page^="echange"] .feature:nth-child(2){
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 16px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 16px),
+    linear-gradient(160deg,#3a3532,#121010) !important;
+}
+body[data-page^="echange"] .pcard .pic{outline-color:#6e3a1c}
+body[data-page^="echange"] .pcard .country{color:#6e3a1c}
+.ex-hero > .ex-lede::after{display:none}
+.ex-hero{box-shadow:none !important;padding-bottom:4.4rem !important}
+.ex-hero::after{bottom:46px !important}
+.ex-hero .ex-lede{margin-bottom:0}
+.ex-hero > .crumbs::after{ /* bande vache en bas */
+  content:'';position:absolute;left:50%;translate:-50% 0;top:auto;width:100vw;height:34px;pointer-events:none;
+}
+.ex-cow{display:none}
+.ex-hero{position:relative}
+.ex-hero .ex-title::after{content:none}
+section.ex-hero{
+  background-repeat:no-repeat;
+}
+.ex-hero::selection{}
+.cow-band{
+  position:absolute;left:0;right:0;bottom:0;height:34px;
+  background:
+    radial-gradient(ellipse 22px 11px at 18px 14px,#1d1a18 72%,transparent 76%),
+    radial-gradient(ellipse 12px 16px at 58px 20px,#1d1a18 72%,transparent 76%),
+    radial-gradient(ellipse 28px 9px at 104px 9px,#1d1a18 72%,transparent 76%),
+    radial-gradient(ellipse 9px 7px at 140px 26px,#3b2a20 72%,transparent 76%),
+    radial-gradient(ellipse 16px 10px at 176px 18px,#1d1a18 72%,transparent 76%),
+    #f6f1e8;
+  background-size:200px 34px;
+  border-top:2px solid #4a2814;
+}
