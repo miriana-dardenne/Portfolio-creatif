@@ -50,7 +50,13 @@ const CARTES = [
   { type: "recue", id: "DE-17112356", membre: "Husi",                 pays: "DE", region: "", theme: "Ville", envoyeLe: "2026-09-25", recuLe: "2026-10-02", recto: "images/postcrossing/recues/DE-17112356.jpg", verso: "images/postcrossing/recues/DE-17112356-verso.jpg", message: "Torsten, 61 ans, d'une petite ville de 5 000 habitants. Il adore la musique et les concerts — il est allé voir Lara Fabian à Strasbourg.", aPropos: "" },
   { type: "recue", id: "US-12780351", membre: "AuroraNCSharkTooth",   pays: "US", region: "", theme: "Monument", envoyeLe: "2026-09-01", recuLe: "2026-09-11", recto: "images/postcrossing/recues/US-12780351.jpg", verso: "", message: "", aPropos: "" },
 
+  { type: "recue", id: "NL-a-completer-1", membre: "", pays: "NL", region: "", theme: "", envoyeLe: "", recuLe: "", recto: "", verso: "", message: "", aPropos: "" },  // ← à compléter : numéro, pseudo, dates, photos
+  { type: "recue", id: "CA-a-completer-1", membre: "", pays: "CA", region: "", theme: "", envoyeLe: "", recuLe: "", recto: "", verso: "", message: "", aPropos: "" },  // ← à compléter : numéro, pseudo, dates, photos
+  { type: "recue", id: "CA-a-completer-2", membre: "", pays: "CA", region: "", theme: "", envoyeLe: "", recuLe: "", recto: "", verso: "", message: "", aPropos: "" },  // ← à compléter : numéro, pseudo, dates, photos
+
   /* ---------- envoyées ---------- */
+  { type: "envoyee", id: "RS-a-completer-1", membre: "", pays: "RS", region: "", theme: "", envoyeLe: "", recuLe: "", recto: "", verso: "", message: "", aPropos: "" },  // ← à compléter : numéro, pseudo, dates, photos
+  { type: "envoyee", id: "UA-a-completer-2", membre: "", pays: "UA", region: "", theme: "", envoyeLe: "", recuLe: "", recto: "", verso: "", message: "", aPropos: "" },  // ← à compléter : numéro, pseudo, dates, photos
   { type: "envoyee", id: "FR-1975639", membre: "Romanta",       pays: "RU", region: "", theme: "", envoyeLe: "2026-12-02", recuLe: "2026-12-09", recto: "", verso: "", message: "", aPropos: "" },
   { type: "envoyee", id: "FR-1977212", membre: "FoxStefani",    pays: "UA", region: "", theme: "", envoyeLe: "2026-12-05", recuLe: "2026-12-07", recto: "", verso: "", message: "", aPropos: "" },
   { type: "envoyee", id: "FR-1971480", membre: "DixieLou",      pays: "US", region: "", theme: "", envoyeLe: "2026-11-22", recuLe: "2026-12-05", recto: "", verso: "", message: "", aPropos: "" },

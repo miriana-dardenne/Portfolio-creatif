@@ -30,7 +30,7 @@
   const num = {};
   ['recue', 'envoyee'].forEach(t => {
     CARTES.filter(c => c.type === t)
-      .sort((a, b) => ((t === 'recue' ? a.recuLe : a.envoyeLe) || '').localeCompare((t === 'recue' ? b.recuLe : b.envoyeLe) || ''))
+      .sort((a, b) => ((t === 'recue' ? a.recuLe : a.envoyeLe) || '9999').localeCompare((t === 'recue' ? b.recuLe : b.envoyeLe) || '9999'))
       .forEach((c, i) => num[c.id] = i + 1);
   });
 
