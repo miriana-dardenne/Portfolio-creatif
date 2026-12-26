@@ -1260,3 +1260,12 @@ body[data-page^="postcrossing"]{
 @media (max-width:700px){
   body[data-page^="postcrossing"]{background-size:30px auto,30px auto,auto}
 }
+body[data-page^="postcrossing"]{
+  background:
+    url("../images/deco/ruban-gauche.png") left 22px top / 72px auto repeat-y,
+    url("../images/deco/ruban-droite.png") right 22px top / 72px auto repeat-y,
+    var(--knit);
+}
+@media (max-width:700px){
+  body[data-page^="postcrossing"]{background-size:34px auto,34px auto,auto;background-position:left 6px top,right 6px top,0 0}
+}
