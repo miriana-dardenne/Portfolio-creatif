@@ -188,7 +188,24 @@ const TIMBRES = [
   { categorie: "Fleurs", pays: "NO", valeur: "4,00", annee: 1999, theme: "Anémone des bois", ajoute: "2026-12-26", image: "images/timbres/no-anemone.webp" },
   { categorie: "Fleurs", pays: "US", valeur: "29", theme: "Tulipe", ajoute: "2026-12-26", image: "images/timbres/us-tulipe.webp" },
   { categorie: "Fleurs", pays: "JP", valeur: "15", theme: "Chrysanthèmes", ajoute: "2026-12-26", image: "images/timbres/jp-marguerite.webp" },
-  { categorie: "Fleurs", pays: "TD", valeur: "15 F", theme: "Liseron d'eau (Ipomea aquatica)", ajoute: "2026-12-26", image: "images/timbres/td-ipomea.webp" }
+  { categorie: "Fleurs", pays: "TD", valeur: "15 F", theme: "Liseron d'eau (Ipomea aquatica)", ajoute: "2026-12-26", image: "images/timbres/td-ipomea.webp" },
+
+  /* ---------- Série Fleurs d'Allemagne, ajoutés le 26/12/2026 ---------- */
+  { categorie: "Fleurs", pays: "DE", valeur: "75", theme: "Campanule à grandes fleurs (Ballonblume)", ajoute: "2026-12-26", image: "images/timbres/de-ballonblume.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "35", theme: "Dahlia (Dahlie)", ajoute: "2026-12-26", image: "images/timbres/de-dahlie.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "85", theme: "Œillet mignardise (Federnelke)", ajoute: "2026-12-26", image: "images/timbres/de-federnelke.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "55", theme: "Rose de jardin (Gartenrose)", ajoute: "2026-12-26", image: "images/timbres/de-gartenrose.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "200", theme: "Pavot de Californie (Goldmohn)", ajoute: "2026-12-26", image: "images/timbres/de-goldmohn.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "60", theme: "Fritillaire impériale (Kaiserkrone)", ajoute: "2026-12-26", image: "images/timbres/de-kaiserkrone.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "55", theme: "Coquelicot (Klatschmohn)", ajoute: "2026-12-26", image: "images/timbres/de-klatschmohn.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "5", theme: "Crocus (Krokus)", ajoute: "2026-12-26", image: "images/timbres/de-krokus.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "80", theme: "Primevère en boule (Kugelprimel)", ajoute: "2026-12-26", image: "images/timbres/de-kugelprimel.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "58", theme: "Anémone pulsatille (Kuhschelle)", ajoute: "2026-12-26", image: "images/timbres/de-kuhschelle.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "25", theme: "Mauve (Malve)", ajoute: "2026-12-26", image: "images/timbres/de-malve.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "62", theme: "Pivoine (Pfingstrose)", ajoute: "2026-12-26", image: "images/timbres/de-pfingstrose.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "70", theme: "Cosmos chocolat (Schokoladen-Kosmee)", ajoute: "2026-12-26", image: "images/timbres/de-schokoladen-kosmee.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "95", theme: "Tournesol (Sonnenblume)", ajoute: "2026-12-26", image: "images/timbres/de-sonnenblume.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "28", theme: "Petite centaurée (Tausendgüldenkraut)", ajoute: "2026-12-26", image: "images/timbres/de-tausendgueldenkraut.webp" }
 ]
 
 /* ----------------------  AQUARELLES  ---------------------- */
