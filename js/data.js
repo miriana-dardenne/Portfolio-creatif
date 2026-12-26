@@ -175,7 +175,20 @@ const TIMBRES = [
   { categorie: "Sport", pays: "FR", valeur: "3,00 F · 0,46 €", annee: 2000, theme: "Carl Lewis, 1984", ajoute: "2026-12-16", image: "images/timbres/fr-carl-lewis.webp" },
 
   /* ---------- Patrimoine ---------- */
-  { categorie: "Patrimoine", pays: "FR", valeur: "0,56 €", annee: 2009, theme: "Poupée en porcelaine", ajoute: "2026-12-16", image: "images/timbres/fr-poupee-porcelaine.webp" }
+  { categorie: "Patrimoine", pays: "FR", valeur: "0,56 €", annee: 2009, theme: "Poupée en porcelaine", ajoute: "2026-12-16", image: "images/timbres/fr-poupee-porcelaine.webp" },
+
+  /* ---------- Ajoutés le 26/12/2026 (rangés dans leur catégorie à l'affichage) ---------- */
+  { categorie: "Fleurs", pays: "FR", valeur: "Lettre prioritaire 20 g", theme: "Iris / Tendresse", ajoute: "2026-12-26", image: "images/timbres/fr-iris-tendresse.webp" },
+  { categorie: "Fleurs", pays: "FR", valeur: "Lettre prioritaire 20 g", theme: "Violette / Modestie", ajoute: "2026-12-26", image: "images/timbres/fr-violette-modestie.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "410", theme: "Sabot-de-Vénus (Frauenschuh)", ajoute: "2026-12-26", image: "images/timbres/de-frauenschuh.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "45", theme: "Marguerite (Margerite)", ajoute: "2026-12-26", image: "images/timbres/de-margerite.webp" },
+  { categorie: "Fleurs", pays: "DE", valeur: "70", theme: "Œillet des chartreux (Kartäusernelke)", ajoute: "2026-12-26", image: "images/timbres/de-kartaeusernelke.webp" },
+  { categorie: "Fleurs", pays: "BE", valeur: "Prior", annee: 2000, theme: "Tulipes", ajoute: "2026-12-26", image: "images/timbres/be-tulipes.webp" },
+  { categorie: "Fleurs", pays: "NO", valeur: "3,80", annee: 1998, theme: "Pensée sauvage", ajoute: "2026-12-26", image: "images/timbres/no-pensee.webp" },
+  { categorie: "Fleurs", pays: "NO", valeur: "4,00", annee: 1999, theme: "Anémone des bois", ajoute: "2026-12-26", image: "images/timbres/no-anemone.webp" },
+  { categorie: "Fleurs", pays: "US", valeur: "29", theme: "Tulipe", ajoute: "2026-12-26", image: "images/timbres/us-tulipe.webp" },
+  { categorie: "Fleurs", pays: "JP", valeur: "15", theme: "Marguerites", ajoute: "2026-12-26", image: "images/timbres/jp-marguerite.webp" },
+  { categorie: "Fleurs", pays: "TD", valeur: "15 F", theme: "Liseron d'eau (Ipomea aquatica)", ajoute: "2026-12-26", image: "images/timbres/td-ipomea.webp" }
 ]
 
 /* ----------------------  AQUARELLES  ---------------------- */
