@@ -118,6 +118,12 @@ function stats() {
     aqua: AQUARELLES.length
   };
   $$('[data-stat]').forEach(el => {
+    if (el.classList.contains('digits')) {
+      const n = String(valeurs[el.dataset.stat] ?? 0);
+      el.innerHTML = [...n].map(d => `<img src="images/chiffres/${d}.webp" alt="${d}">`).join('');
+      el.setAttribute('aria-label', n);
+      return;
+    }
     const n = valeurs[el.dataset.stat] ?? 0, t0 = performance.now();
     const step = t => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
