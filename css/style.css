@@ -1437,3 +1437,6 @@ body[data-page="echange-direct"] .two-col{padding:0 clamp(160px,19vw,270px)}
 .ex-tagline{display:inline-block;margin:0;background:#fdf7f2;border:2px dashed #c98a8f;border-radius:8px;padding:.45rem 1.4rem;
   font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.6rem);color:#7a1424}
 .ex-title,.ex-sub{display:none}
+.ex-intro-title{font-family:var(--script);font-weight:400;font-size:clamp(2.4rem,4.5vw,3.4rem);color:#7a1424;margin:0 0 .8rem;line-height:1.1}
+body[data-page="echange-direct"] .prose p{font-size:1.3rem;line-height:1.55;margin:0 0 .8rem}
+body[data-page="echange-direct"] .prose p.ex-intro-last{font-style:italic;color:#7a1424;margin:0}
