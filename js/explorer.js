@@ -267,4 +267,18 @@
 
   tout();
   recapitulatif();
+
+  /* rubans à froufrous : du bandeau jusqu'aux chiffres, pas plus loin */
+  const page = document.querySelector('.page');
+  const rub = ['g', 'd'].map(c => { const e = document.createElement('div'); e.className = 'froufrou froufrou-' + c; e.setAttribute('aria-hidden', 'true'); page.appendChild(e); return e; });
+  function placerRubans() {
+    const hero = document.querySelector('.pc-hero'), stats = $('#ex-crumbs');
+    if (!hero || !stats) return;
+    const top = hero.offsetTop + hero.offsetHeight;
+    const bas = stats.getBoundingClientRect().bottom + window.scrollY - page.getBoundingClientRect().top - window.scrollY;
+    rub.forEach(e => { e.style.top = top + 'px'; e.style.height = Math.max(0, bas - top + 20) + 'px'; });
+  }
+  placerRubans();
+  window.addEventListener('resize', placerRubans);
+  window.addEventListener('load', placerRubans);
 })();
